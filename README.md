@@ -15,6 +15,8 @@ The planned exam presets cover OSSC CGLRE, OSSSC Junior Assistant, PEO and RI, O
 
 ## Development
 
-The repository currently contains planning documents. There is no runnable app yet. The design keeps scoring logic independent of the browser UI and stores progress locally.
+The React 19 scaffold includes three untimed warm-ups. They clear when closed. Scored tests and persisted results are planned for later phases.
+
+Use Node.js 22.12+ or 24 LTS. Run `npm ci` to install dependencies and `npm run dev` to start Vite. Run `npm run build` to generate the static site in `dist/`, then `npm run preview` to check it locally.
 
 Read [project rules](AGENTS.md), [module contracts](CONTRACTS.md) and [build progress](PROGRESS.md) before making changes. Use the [task template](PROMPT_TEMPLATE.md) to define the scope and checks for each phase.

@@ -1,24 +1,22 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: Awaiting confirmation for Phase 1
-- Last Completed: Phase 0 — GitHub Repository Setup
-- Next Action: Prepare the folder structure, module skeletons and entry HTML after confirmation.
+- Active: Awaiting confirmation for Phase 2
+- Last Completed: Phase 1 — React scaffold and folder skeletons
+- Next Action: Implement the persisted Zustand exam store, exam presets and sample tasks.
 
 ## Phase Checklist
 - [x] Phase 0: GitHub Repository Setup (git init, .gitignore, README.md, remote origin, first push)
-  - [x] Initialize main, add README.md and .gitignore, configure origin and commit the project documents.
-  - [x] Connect to Twilight445/SkillLab and verify the first push.
-- [ ] Phase 1: Folder Structure, Module Skeletons & Entry HTML
-- [ ] Phase 2: core/ (State, Storage, Event Bus) & data/ (Exam Presets)
-- [ ] Phase 3: modules/typing/ (Headless Engine + Standalone Test + UI)
-- [ ] Phase 4: modules/spreadsheet/ (Grader + Grid UI)
-- [ ] Phase 5: modules/word-drill/ (Prompt Viewer + Self-Audit Rubric)
-- [ ] Phase 6: modules/scorecard/ (Report UI + JSON Export + PNG Canvas)
-- [ ] Phase 7: app/ Thin Shell & Module Integration
-- [ ] Phase 8: QA, Edge Cases & Offline/PWA Check
+- [x] Phase 1: Vite + React 19 + Tailwind CSS v4 + Zustand Scaffold & Folder Skeletons
+- [ ] Phase 2: src/core/ (useExamStore.js) & src/data/ (presets.js, sample tasks)
+- [ ] Phase 3: src/modules/typing/ (Headless engine.js + verification + TypingView.jsx)
+- [ ] Phase 4: src/modules/spreadsheet/ (Headless grader.js + SpreadsheetView.jsx)
+- [ ] Phase 5: src/modules/word-drill/ (WordDrillView.jsx + self-audit rubric)
+- [ ] Phase 6: src/modules/scorecard/ (ScorecardView.jsx + JSON export + Canvas PNG)
+- [ ] Phase 7: src/app/ Thin App Shell & Module Integration
+- [ ] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
 
 ## Change Log
-- Phase 0: Adopted the existing SkillLab repository and preserved its README heading and initial commit. No module contracts changed.
-- Phase 0: Prepared the local repository. GitHub denied repository creation by the integration. No module contracts changed.
-- 2026-12-27: Initialized AGENTS.md, CONTRACTS.md, and PROGRESS.md (added Phase 0 GitHub Setup).
+- Phase 1: Adopted the React view and Zustand contracts. Added the Vite entry point, Tailwind plugin, module folders and local warm-ups. The scored view APIs and persistence remain scheduled for Phases 2–7. Production build and Chromium interaction checks passed at 360, 768 and 1280 pixels.
+- Phase 0: Confirmed the original setup on Twilight445/SkillLab at commit 0785b90.
+- 2026-12-27: Initialized AGENTS.md, CONTRACTS.md, and PROGRESS.md (Vite + React 19 + Tailwind v4 + Zustand + Phase 0 GitHub Setup).

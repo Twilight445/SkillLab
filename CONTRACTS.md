@@ -2,14 +2,18 @@
 
 > Agents: Read this file instead of opening module internals to check how modules connect.
 
-## 1. core/store.js & core/bus.js
-- getState(key) / setState(key, value) — Persists automatically to localStorage under examlab_skill_*.
-- emit(eventName, payload) / on(eventName, handler) — Standard events:
-  - exam:selected   -> { examId }
-  - test:completed  -> TestResult object (triggers Scorecard)
-  - module:navigate -> { route: 'home' | 'typing' | 'spreadsheet' | 'word' | 'scorecard' }
+## 1. src/core/useExamStore.js (Zustand + persist)
+- Storage key: 'examlab_skill_store'
+- State & Actions:
+  - selectedExamId: string | null
+  - setSelectedExam(examId)
+  - activeRoute: 'home' | 'typing' | 'spreadsheet' | 'word' | 'scorecard'
+  - setRoute(route)
+  - lastResult: TestResult | null
+  - history: TestResult[]
+  - saveResult(result) -> appends to history, sets lastResult, switches route to 'scorecard'
 
-## 2. data/presets.js
+## 2. src/data/presets.js
 - EXAM_PRESETS (Array of objects):
   {
     id: 'ossc-cgl',
@@ -22,25 +26,27 @@
     highlightCurrentWord: true
   }
 
-## 3. modules/typing/
-- Engine (engine.js — pure JS, no DOM):
+## 3. src/modules/typing/
+- Engine (engine.js — pure JS, zero React/DOM):
   evaluateTyping({ referenceText, typedText, durationSec, preset })
   Returns: { grossWpm, netWpm, accuracy, fullMistakes, halfMistakes, skippedWords, extraWords, weakKeys, passed }
-- UI (index.js):
-  mountTyping(containerEl, { preset, passage, onComplete })
+- Component (TypingView.jsx):
+  <TypingView preset={preset} passage={passage} onComplete={(result) => {}} />
 
-## 4. modules/spreadsheet/
-- Grader (grader.js — pure JS, no DOM):
+## 4. src/modules/spreadsheet/
+- Grader (grader.js — pure JS, zero React/DOM):
   gradeSpreadsheet({ taskSpec, userCells })
   Returns: { score, maxScore, checks: [{ cell, expectedFormula, actualFormula, expectedVal, actualVal, passed }] }
-- UI (index.js):
-  mountSpreadsheet(containerEl, { taskSpec, onComplete })
+- Component (SpreadsheetView.jsx):
+  <SpreadsheetView taskSpec={taskSpec} onComplete={(result) => {}} />
 
-## 5. modules/word-drill/
-- UI (index.js):
-  mountWordDrill(containerEl, { taskSpec, onComplete })
+## 5. src/modules/word-drill/
+- Component (WordDrillView.jsx):
+  <WordDrillView taskSpec={taskSpec} onComplete={(result) => {}} />
 
-## 6. modules/scorecard/
-- UI (index.js):
-  mountScorecard(containerEl, { result, preset })
-  Includes exportDiagnosticJson(result) and downloadScorecardPng(result, preset).
+## 6. src/modules/scorecard/
+- Helpers (export.js):
+  exportDiagnosticJson(result)
+  downloadScorecardPng(result, preset)
+- Component (ScorecardView.jsx):
+  <ScorecardView result={result} preset={preset} onRetry={() => {}} />

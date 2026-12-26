@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+body {
+  background: #fffdf6;
+  color: #21211e;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.wrap { width: min(90%, 1140px); margin-inline: auto; }
+.panel, dialog {
+  border: 2px solid;
+  border-radius: 20px;
+  box-shadow: 4px 5px #21211e;
+}
+h2 { @apply text-3xl font-bold tracking-tight; }
+p { @apply mt-4 leading-relaxed; }
+button, summary { cursor: pointer; }
+nav a[aria-current] { text-decoration: underline 4px #ffca27; text-underline-offset: 7px; }
+nav a:hover, summary { text-decoration: underline; }
+.circle { @apply grid size-9 place-items-center rounded-full border-2 font-bold leading-none; }
+.card:hover, .action:hover { transform: translateY(-3px); }
+:focus-visible { outline: 3px solid #243ee5; outline-offset: 4px; }
+dialog { @apply m-auto w-[90%] max-w-lg p-7 text-inherit font-normal; }
+dialog::backdrop { background: #16142a88; }
+.action { @apply mt-5 inline-block rounded-xl border-2 bg-amber-300 px-4 py-2 font-bold; }
+.action[aria-pressed=true] { @apply border-black bg-black text-white; }
+textarea, input { @apply block w-full rounded-lg border-2 p-3; }
+@media (max-width: 550px) {
+  header .wrap { justify-content: center; }
+}
