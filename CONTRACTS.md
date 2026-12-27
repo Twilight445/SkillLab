@@ -36,8 +36,14 @@
 - Engine (engine.js — pure JS, zero React/DOM):
   evaluateTyping({ referenceText, typedText, durationSec, preset })
   Returns: { grossWpm, netWpm, accuracy, fullMistakes, halfMistakes, skippedWords, extraWords, weakKeys, passed }
+  - durationSec must be positive and finite. WPM uses five NFC grapheme clusters per word with whitespace trimmed and collapsed to single spaces.
+  - Align all typed words to a reference prefix, preferring exact matches on ties. Count the last typed token even when incomplete. Ignore unread trailing reference words.
+  - Full mistakes include substitutions, skipped words and extra words. Case or punctuation differences cost half per affected word. Accuracy is 100 × (1 − weighted mistakes / (typed words + skips)), or zero for no words. Net WPM subtracts weighted mistakes per minute with a zero floor. Compare unrounded values against both practice targets.
+  - weakKeys is an array of { key, count } sorted by descending frequency. Count expected graphemes for substitutions and deletions and entered graphemes for insertions within mismatched words.
 - Component (TypingView.jsx):
   <TypingView preset={preset} passage={passage} onComplete={(result) => {}} />
+  - Supply a nonempty passage from TIMED_PASSAGES in src/data/typing/timed.js. It repeats at the end. Optional onStart() signals the first committed input.
+  - onComplete receives the engine fields plus { type: 'typing', examId, language, durationSec, completedAt } with an ISO deadline. The shell calls saveResult once. Raw attempts stay in memory. General practice uses GENERAL_PRESET when selectedExamId is null.
 
 ## 4. src/modules/spreadsheet/
 - Grader (grader.js — pure JS, zero React/DOM):

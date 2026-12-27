@@ -1,4 +1,7 @@
-import { useEffect } from 'react'
+import TypingView from '../modules/typing/TypingView'
+import { TIMED_PASSAGES } from '../data/typing/timed'
+import { findPreset, GENERAL_PRESET } from '../data/presets'
+import { useEffect, useRef } from 'react'
 import { useExamStore } from '../core/useExamStore'
 import Home from './home/Home'
 import Help from './help/Help'
@@ -8,19 +11,46 @@ import logo from './logo.svg'
 export default function App() {
   const route = useExamStore(state => state.activeRoute)
   const setRoute = useExamStore(state => state.setRoute)
+  const active = useRef(false)
+  const selected = useExamStore(state => state.selectedExamId)
+  const result = useExamStore(state => state.lastResult)
+  const preset = findPreset(selected) ?? GENERAL_PRESET
+  const previous = findPreset(result?.examId) ?? GENERAL_PRESET
+  const typing = route === 'typing'
   const report = route === 'scorecard'
   useEffect(() => {
     function navigate() {
-      setRoute(location.hash === '#scorecard' ? 'scorecard' : 'home')
+      const target = location.hash.slice(1)
+      if (active.current && target !== 'typing') {
+        if (!window.confirm('Exit this test and discard your typing?')) {
+          history.replaceState(null, '', '#typing')
+          return
+        }
+        active.current = false
+      }
+      setRoute(['scorecard', 'typing'].includes(target) ? target : 'home')
       window.scrollTo(0, 0)
     }
     if (location.hash) navigate()
+    else if (useExamStore.getState().activeRoute === 'typing') history.replaceState(null, '', '#typing')
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [setRoute])
   useEffect(() => {
-    document.title = (report ? 'Scorecard' : 'Practice') + ' • Odisha ExamLab'
-  }, [report])
+    document.title = (report ? 'Scorecard' : typing ? 'Timed typing' : 'Practice') + ' • Odisha ExamLab'
+  }, [report, typing])
+
+  function finish(attempt) {
+    active.current = false
+    history.replaceState(null, '', '#scorecard')
+    useExamStore.getState().saveResult(attempt)
+    window.scrollTo(0, 0)
+  }
+
+  function retry() {
+    useExamStore.getState().setSelectedExam(findPreset(result.examId)?.id ?? null)
+    location.hash = 'typing'
+  }
 
   return <>
     <header className="border-b-2 bg-white">
@@ -35,6 +65,11 @@ export default function App() {
         </nav>
       </div>
     </header>
-    <main className="wrap py-8 md:py-11">{report ? <Scorecard /> : <Home />}</main>
+    <main className="wrap py-8 md:py-11">
+      {report ? <Scorecard result={result} preset={previous} onRetry={retry} />
+        : typing ? <TypingView preset={preset} passage={TIMED_PASSAGES[preset.language]}
+            onStart={() => { active.current = true }} onComplete={finish} />
+        : <Home />}
+    </main>
   </>
 }

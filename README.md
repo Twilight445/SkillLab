@@ -2,11 +2,16 @@
 
 ## Odisha ExamLab
 
-Odisha ExamLab is a planned browser-based simulator for candidates preparing for computer skill tests in Odisha. It targets low-end Windows PCs and unreliable internet connections.
+Odisha ExamLab is a browser-based simulator for candidates preparing for computer skill tests in Odisha. It targets low-end Windows PCs and unreliable internet connections.
 
-## Planned practice
+## Typing practice
 
-- Take timed English and Odia typing tests and review accuracy, speed and frequent mistakes.
+Choose a preset and open **Timed typing test**. Use your system keyboard or input method for English or Odia. The first committed character starts a ten-minute countdown. The passage repeats if you reach the end. Leaving early discards the attempt.
+
+At expiry, review speed, accuracy and frequent mistakes or retry the same preset. Completed scores stay in local storage when available. The app does not save your typed passage. These are practice targets. Check the recruitment notice for official rules.
+
+## Planned features
+
 - Complete spreadsheet exercises with checks for formulas and calculated values.
 - Practice document formatting with a self-assessment rubric.
 - Save results as JSON or a PNG scorecard.
@@ -17,7 +22,7 @@ The planned exam presets cover OSSC CGLRE, OSSSC Junior Assistant, PEO and RI, O
 
 The three untimed warm-ups clear when closed. Choose a practice preset to see sample typing targets or select Odia for an Odia passage. Targets are illustrative. The browser remembers the preset and current page when local storage is available. Warm-ups do not produce scores.
 
-Run `node --test` to check the sample data and Zustand persistence.
+Run `node --test` to check sample data, Zustand persistence, typing scores and editing restrictions.
 
 Use Node.js 22.12+ or 24 LTS. Run `npm ci` to install dependencies and `npm run dev` to start Vite. Run `npm run build` to generate the static site in `dist/`, then `npm run preview` to check it locally.
 

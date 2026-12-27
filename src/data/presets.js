@@ -18,3 +18,5 @@ export const EXAM_PRESETS = [
 ]
 
 export const findPreset = id => EXAM_PRESETS.find(preset => preset.id === id)
+
+export const GENERAL_PRESET = practice('general', 'General typing practice', 35, 'full')

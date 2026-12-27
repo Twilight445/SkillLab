@@ -12,6 +12,7 @@ export default function ExamPicker() {
       <option value="">General practice</option>
       {EXAM_PRESETS.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
     </select>
+    <a className="mt-3 block w-fit rounded-lg bg-black px-5 py-3 font-bold text-white hover:underline" href="#typing">Timed typing test →</a>
     {preset && <div role="status" className="mt-2 text-sm">
       Sample typing targets · {preset.durationSec / 60} min · {preset.minWpm} WPM · {preset.minAccuracy}% accuracy
       <br />Warm-ups are untimed. Check the official notice for exam rules.

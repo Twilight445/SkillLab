@@ -1,7 +1,7 @@
 import ExamPicker from '../exam-picker/ExamPicker'
 import { useRef, useState } from 'react'
 import desk from './desk.svg'
-import Typing from '../../modules/typing/TypingView'
+import Typing from '../../modules/typing/Warmup'
 import Spreadsheet from '../../modules/spreadsheet/SpreadsheetView'
 import WordDrill from '../../modules/word-drill/WordDrillView'
 
