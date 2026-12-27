@@ -3,19 +3,26 @@ import { address, bounds, createBook, move, origin, read, reduceBook } from './w
 import FormulaBar from './formula-bar/FormulaBar'
 import Grid from './grid/Grid'
 import SheetTabs from './sheets/SheetTabs'
+import { useCalculation } from './engine/worker/useCalculation'
+import { toggleLock } from './engine/parser/references'
+import { explanations } from './engine/evaluator/errors'
+import { autoSum, assist, highlights } from './formula-bar/assist'
+import { registry } from './engine/functions/registry'
+import FunctionHelp from './formula-bar/FunctionHelp'
 import './workbook.css'
 
 const initial = { anchor: origin, end: origin, reveal: origin }
 
-function statistics(rows, range) {
+function statistics(rows, range, results) {
   let count = 0, sum = 0, numbers = 0
   for (const r in rows) {
     if (r < range.top || r > range.bottom) continue
     for (const c in rows[r]) {
       if (c < range.left || c > range.right) continue
-      const value = rows[r][c]
+      const computed = results?.[r]?.[c]
+      const value = computed ?? rows[r][c]
       count++
-      if (value.trim() && Number.isFinite(Number(value))) {
+      if (typeof computed === 'number' || (computed === undefined && value.trim() && Number.isFinite(Number(value)))) {
         sum += Number(value)
         numbers++
       }
@@ -42,7 +49,26 @@ export default function SpreadsheetView({ onDirty }) {
   const { rows, id } = sheet
   const { anchor, end, reveal } = positions[id] ?? initial
   const range = useMemo(() => bounds(anchor, end), [anchor, end])
-  const stats = useMemo(() => statistics(rows, range), [rows, range])
+  const calculation = useCalculation(book.sheets)
+  const results = calculation.results[id]
+  const stats = useMemo(() => statistics(rows, range, results), [rows, range, results])
+  const [show, setShow] = useState(false)
+  const [choice, setChoice] = useState(0)
+  const [caret, setCaret] = useState(0)
+  const insertion = useRef(null)
+  const picking = useRef(null)
+  const activeEditor = useRef(null)
+  const suggestions = assist(edit?.text ?? '', caret)
+  const options = suggestions.options ?? []
+  if (options[choice]) suggestions.hint = registry.get(options[choice])
+  const colors = highlights(edit?.text ?? '', sheet.name)
+  const error = calculation.errors[[id,anchor.r,anchor.c].join(':')]
+  useLayoutEffect(() => {
+    if (insertion.current == null || !activeEditor.current) return
+    activeEditor.current.focus({ preventScroll: true })
+    activeEditor.current.setSelectionRange(insertion.current, insertion.current)
+    insertion.current = null
+  }, [edit])
   const value = read(rows, anchor)
 
   useEffect(() => {
@@ -64,6 +90,8 @@ export default function SpreadsheetView({ onDirty }) {
   }
 
   function begin(source, text = value) {
+    setChoice(0)
+    setCaret(text.length)
     setEdit({ source, text })
   }
 
@@ -72,12 +100,69 @@ export default function SpreadsheetView({ onDirty }) {
     setEdit(null)
   }
 
+  function replace(text, position) {
+    insertion.current = position
+    setCaret(position)
+    setChoice(0)
+    setEdit({ ...edit, text })
+  }
+
+  function accept(name) {
+    const start = caret - suggestions.prefix.length
+    replace(edit.text.slice(0,start) + name + '(' + edit.text.slice(caret), start + name.length + 1)
+  }
+
+  function pick(e, point, dragging) {
+    if (!edit?.text.startsWith('=') || !activeEditor.current) return false
+    if (!dragging) {
+      picking.current = null
+      const input = activeEditor.current
+      const before = edit.text.slice(0,input.selectionStart)
+      if (input.selectionStart === input.selectionEnd && !/[=+*/^&<>(,:-]\s*$/.test(before)) return false
+      picking.current = { point, before, after: edit.text.slice(input.selectionEnd) }
+    }
+    if (!picking.current) return false
+    e.preventDefault()
+    const { point: start, before, after } = picking.current
+    const ref = address(start) + (address(start) === address(point) ? '' : ':'+address(point))
+    replace(before + ref + after, before.length + ref.length)
+    return true
+  }
+
+  function sum() {
+    const result = autoSum(rows, anchor, range, results)
+    if (!result) return
+    select(result.point)
+    begin('cell', result.formula)
+    insertion.current = result.formula.length
+  }
+
   const editor = {
+    onSelect: e => setCaret(e.currentTarget.selectionStart),
     value: edit?.text ?? value,
-    onChange: e => begin(edit.source, e.target.value),
-    onBlur: () => finish(),
+    onChange: e => {
+      begin(edit?.source ?? 'bar', e.target.value)
+      setCaret(e.target.selectionStart)
+    },
+    onBlur: e => {
+      if (e.relatedTarget?.classList.contains('formula-entry')) return
+      finish()
+    },
     onKeyDown(e) {
-      if (e.nativeEvent.isComposing || !['Escape', 'Enter', 'Tab'].includes(e.key)) return
+      if (e.nativeEvent.isComposing) return
+      if (e.key === 'F4' && edit.text.startsWith('=')) {
+        e.preventDefault()
+        const locked = toggleLock(edit.text,e.target.selectionStart)
+        if (locked) replace(locked.text, locked.caret)
+        return
+      }
+      if (options.length && ['ArrowUp','ArrowDown','Tab'].includes(e.key)) {
+        e.preventDefault()
+        if (e.key === 'Tab') accept(options[choice] ?? options[0])
+        else setChoice((choice + (e.key === 'ArrowUp' ? -1 : 1) + options.length) % options.length)
+        return
+      }
+      if (!['Escape', 'Enter', 'Tab'].includes(e.key)) return
       e.preventDefault()
       const direction = e.shiftKey ? -1 : 1
       finish(e.key !== 'Escape')
@@ -95,8 +180,18 @@ export default function SpreadsheetView({ onDirty }) {
   }
 
   function shortcut(e) {
+    if (!edit && e.altKey && e.key === '=') {
+      e.preventDefault()
+      sum()
+      return
+    }
     if (e.target.tagName === 'INPUT' || !(e.ctrlKey || e.metaKey)) return
     const key = e.key.toLowerCase()
+    if (e.code === 'Backquote') {
+      e.preventDefault()
+      setShow(!show)
+      return
+    }
     if (key !== 'z' && key !== 'y') return
     e.preventDefault()
     command({ type: key === 'y' || e.shiftKey ? 'redo' : 'undo' })
@@ -112,10 +207,15 @@ export default function SpreadsheetView({ onDirty }) {
       <button disabled={!book.past.length} onClick={() => command({ type: 'undo' })}>↶ Undo</button>
       <button disabled={!book.future.length} onClick={() => command({ type: 'redo' })}>↷ Redo</button>
       <button onClick={() => command({ type: 'clear', range })}>Clear contents</button>
-      <span className="ml-auto px-2 text-xs text-slate-600">Session only · Formulas shown as text</span>
+      <button onClick={sum} title="Alt + =">Σ AutoSum</button>
+      <button className="rounded aria-pressed:bg-emerald-100" aria-pressed={show} onClick={() => setShow(!show)}>Show formulas</button>
+      <span className="ml-auto px-2 text-xs text-slate-600" role="status">Session only · {calculation.failed ? 'Calculation unavailable' : calculation.busy ? 'Calculating…' : 'Auto calculation'}</span>
     </div>
-    <FormulaBar {...{ anchor, begin, editor, select }} value={editor.value} />
-    <Grid {...{ grid, rows, anchor, reveal, range, end, select, begin, edit, editor, dispatch }} zoom={zoom / 100} />
+    <FormulaBar {...{ anchor, begin, editor, select, edit, activeEditor }} value={editor.value}
+      finish={save => { returnFocus.current = true; finish(save) }} />
+    {edit && <FunctionHelp suggestions={suggestions} accept={accept} selected={choice} />}
+    {!edit && error && <div role="alert" className="bg-red-50 text-red-900 px-4 py-2">{error} · {explanations[error]}</div>}
+    <Grid {...{ grid, rows, anchor, reveal, range, end, select, begin, edit, editor, dispatch, pick, colors, activeEditor, results, show }} zoom={zoom / 100} />
     <SheetTabs book={book} sheet={sheet} dispatch={command} />
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-1.5 text-xs bg-emerald-950 text-white">
       <span>{edit ? 'Editing' : 'Ready'} · {address(anchor)}{address(end) !== address(anchor) && ':' + address(end)}</span>
@@ -128,7 +228,7 @@ export default function SpreadsheetView({ onDirty }) {
       <h2>Workbook practice</h2>
       <p>Click a cell and type to replace it. Double-click or press F2 to edit. Enter moves down, Tab moves right and Escape cancels an edit.</p>
       <p>Drag or hold Shift with the arrow keys to select a range. Use Ctrl with arrows to jump across data. Type a cell or range like A1:C8 into the address box and press Enter.</p>
-      <p>Use Ctrl+Z to undo and Ctrl+Y to redo. This practice workbook clears when you leave. Formulas are stored as text without calculation.</p>
+      <p>Use Ctrl+Z to undo and Ctrl+Y to redo. This practice workbook clears when you leave. Start formulas with = and press Tab to complete a suggested function. Click or drag over cells to insert a reference. F4 changes reference locks. Alt+= starts AutoSum. Ctrl+grave toggles formulas.</p>
       <form method="dialog"><button className="action">Got it</button></form>
     </dialog>
   </main>

@@ -14,7 +14,13 @@ At expiry, review speed, accuracy and frequent mistakes or retry the same preset
 
 Choose **Open spreadsheet** to edit a blank workbook. Type a cell address or range in the address box and press Enter. F2 edits the current cell. Tab moves right and Enter moves down. Use Ctrl+Z and Ctrl+Y for undo and redo.
 
-This workbook lasts until you leave or reload the page. The formula bar accepts text, including formulas. Calculation, saved workbooks and grading are scheduled for later milestones.
+The workbook lasts until you leave or reload the page. Enter 20000 in A1, `=A1*12%` in B1 and `=SUM(A1:B1)` in C1. C1 should show 22400. Change A1 to 25000 and the total updates to 28000.
+
+Type `=SU` and press Tab to complete SUM. Drag across cells to insert a range, close the parenthesis and press Enter. Use F4 with the caret on a reference to cycle between relative, absolute and mixed references. Alt+= suggests an AutoSum range. **Show formulas** or Ctrl+grave toggles the grid between formulas and results.
+
+Use English function names, commas between arguments, a decimal point and double quotes for text. For a sheet named Salary Sheet, enter `='Salary Sheet'!B2`. Dates use Excel's 1900 serial system. Use `=TEXT(TODAY(),"yyyy-mm-dd")` for a formatted date. TODAY and NOW refresh on workbook changes.
+
+The simulator supports the [practice function library](src/modules/spreadsheet/engine/functions/registry.js), scalar results and rectangular ranges. It does not support external workbook references, spilling arrays or every Excel compatibility option. Circular dependencies show #CIRC!. File saving and automatic grading are scheduled for later milestones.
 
 ## Planned features
 
@@ -28,7 +34,7 @@ The planned exam presets cover OSSC CGLRE, OSSSC Junior Assistant, PEO and RI, O
 
 The three untimed warm-ups clear when closed. Choose a practice preset to see sample typing targets or select Odia for an Odia passage. Targets are illustrative. The browser remembers the preset and current page when local storage is available. Warm-ups do not produce scores.
 
-Run `node --test` to check sample data, Zustand persistence, typing scores and editing restrictions.
+Run `node --test` to check sample data, Zustand persistence, typing scores, editing restrictions, workbook operations and formula calculations.
 
 Use Node.js 22.12+ or 24 LTS. Run `npm ci` to install dependencies and `npm run dev` to start Vite. Run `npm run build` to generate the static site in `dist/`, then `npm run preview` to check it locally.
 

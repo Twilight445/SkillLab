@@ -1,3 +1,4 @@
+import { rewriteSheet } from '../engine/parser/references.js'
 export const ROWS = 10000
 export const COLS = 256
 export const origin = { r: 0, c: 0 }
@@ -126,6 +127,12 @@ export function reduceBook(book, action) {
       break
     }
     default: return book
+  }
+  if (action.type === 'rename' || action.type === 'remove') {
+    for (const [i, item] of sheets.entries()) {
+      const rows = rewriteSheet(item.rows, sheet.name, action.name)
+      if (rows !== item.rows) sheets[i] = { ...item, rows }
+    }
   }
   return { current, nextId, sheets, past: [...past.slice(-79), snapshot(book)], future: [] }
 }

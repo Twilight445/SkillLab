@@ -47,7 +47,12 @@
 
 ## 4. src/modules/spreadsheet/
 - Phase 4A: #spreadsheet loads <SpreadsheetView onDirty={handler} /> for session-only practice. The optional handler receives a boolean for the navigation guard. Warmup.jsx keeps the original taskSpec exercise separate.
-- workbook/model.js exports createBook() and reduceBook(book, action). Each sheet has an id, name and sparse rows[row][column] of raw strings. Coordinates are zero-based, with A1 through IV10000 shown in the UI. Missing cells read as empty strings. Formula evaluation begins in 4B.
+- workbook/model.js exports createBook() and reduceBook(book, action). Each sheet has an id, name and sparse rows[row][column] of raw strings. Coordinates are zero-based, with A1 through IV10000 shown in the UI. Missing cells read as empty strings. Sheet renames and deletions update explicit references in the same undo step.
+- Phase 4B: engine/index.js is the headless public API. Formula inputs include the leading equals sign. Use the same timestamp (milliseconds since the Unix epoch, UTC calendar fields) for all calculations in an examination.
+  - parseFormula(formula) returns an expression tree. Invalid syntax throws FormulaError. translateFormula({ formula, rowOffset, columnOffset }) adjusts unlocked reference components and returns a formula string.
+  - evaluateFormula({ formula, workbook, sheetId, address, timestamp }) evaluates at an A1 address without changing the workbook. Returns a number, boolean, string or spreadsheet error code.
+  - calculateWorkbook({ workbook, timestamp }) returns { results, errors, evaluated }. Only formula cells appear in results[sheetId][row][column]. errors maps "sheetId:row:column" to error codes. evaluated counts recalculated formulas.
+  - createCalculator() returns a calculator with the same arguments and output, retaining the parsed expression and dependency caches between calls. One instance per workbook. The worker accepts { revision, sheets, timestamp } and echoes revision with the calculation output. Clients discard older revisions.
 - Planned grader (grader.js — pure JS, zero React/DOM):
   gradeSpreadsheet({ taskSpec, userCells })
   Returns: { score, maxScore, checks: [{ cell, expectedFormula, actualFormula, expectedVal, actualVal, passed }] }

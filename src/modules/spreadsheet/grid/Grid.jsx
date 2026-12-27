@@ -6,7 +6,7 @@ const gutter = 54
 const header = 29
 const span = (start, size, limit) => Array.from({ length: Math.min(size, limit - start) }, (_, i) => start + i)
 
-export default function Grid({ grid, rows, anchor, reveal: end, range, select, begin, edit, editor, zoom, dispatch }) {
+export default function Grid({ grid, rows, anchor, reveal: end, range, select, begin, edit, editor, zoom, dispatch, results, show, colors, pick, activeEditor }) {
   const [view, setView] = useState({ x: 0, y: 0, w: 0, h: 0 })
   const dragging = useRef(false)
   const width = Math.round(112 * zoom)
@@ -75,23 +75,29 @@ export default function Grid({ grid, rows, anchor, reveal: end, range, select, b
           onClick={() => select({ r, c: 0 }, false, { r, c: COLS - 1 }, true)}>{r + 1}</div>
         {visibleCols.map(c => {
           const point = { r, c }
-          const value = read(rows, point)
+          const raw = read(rows, point)
+          const computed = results?.[r]?.[c]
+          const value = show || !raw.startsWith('=') ? raw : computed === undefined ? '…'
+            : typeof computed === 'boolean' ? String(computed).toUpperCase()
+            : typeof computed === 'number' ? String(Number(computed.toPrecision(12))) : computed
+          const tint = colors.find(b => r >= b.top && r <= b.bottom && c >= b.left && c <= b.right)?.color
           const current = r === anchor.r && c === anchor.c
           const id = address(point)
           return <div role="gridcell" id={'cell-' + id} key={c} aria-colindex={c + 1}
             aria-selected={inCol(c) && inRow(r)} aria-label={id + ' ' + value}
             className="data-cell" data-current={current}
-            style={{ ...cellStyle(r, c), textAlign: value.trim() && Number.isFinite(Number(value)) ? 'right' : 'left' }}
+            style={{ ...cellStyle(r, c), backgroundColor: tint && tint + '22',
+              boxShadow: tint && 'inset 0 0 0 1px ' + tint, textAlign: value.trim() && Number.isFinite(Number(value)) ? 'right' : 'left' }}
             onPointerDown={e => {
               if (e.button !== 0) return
               dragging.current = e.pointerType === 'mouse'
-              select(point, e.shiftKey)
+              if (!pick(e, point, false)) select(point, e.shiftKey)
             }}
-            onPointerEnter={e => { if (dragging.current && e.buttons === 1) select(point, true) }}
+            onPointerEnter={e => { if (dragging.current && e.buttons === 1 && !pick(e, point, true)) select(point, true) }}
             onDoubleClick={() => begin('cell')}>{value}</div>
         })}
       </div>)}
-      {edit?.source === 'cell' && <input aria-label="Edit cell" className="cell-editor" autoFocus
+      {edit?.source === 'cell' && <input ref={activeEditor} aria-label="Edit cell" className="cell-editor" autoFocus
         style={cellStyle(anchor.r, anchor.c)} {...editor} />}
       {visibleCols.map(c => <div className="axis" key={c} role="columnheader" data-on={inCol(c)}
         style={{ left: gutter + c * width, top: view.y, width, height: header }}
