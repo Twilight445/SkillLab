@@ -10,6 +10,12 @@ Choose a preset and open **Timed typing test**. Use your system keyboard or inpu
 
 At expiry, review speed, accuracy and frequent mistakes or retry the same preset. Completed scores stay in local storage when available. The app does not save your typed passage. These are practice targets. Check the recruitment notice for official rules.
 
+## Spreadsheet practice
+
+Choose **Open spreadsheet** to edit a blank workbook. Type a cell address or range in the address box and press Enter. F2 edits the current cell. Tab moves right and Enter moves down. Use Ctrl+Z and Ctrl+Y for undo and redo.
+
+This workbook lasts until you leave or reload the page. The formula bar accepts text, including formulas. Calculation, saved workbooks and grading are scheduled for later milestones.
+
 ## Planned features
 
 - Complete spreadsheet exercises with checks for formulas and calculated values.

@@ -2,7 +2,7 @@ import ExamPicker from '../exam-picker/ExamPicker'
 import { useRef, useState } from 'react'
 import desk from './desk.svg'
 import Typing from '../../modules/typing/Warmup'
-import Spreadsheet from '../../modules/spreadsheet/SpreadsheetView'
+import Spreadsheet from '../../modules/spreadsheet/Warmup'
 import WordDrill from '../../modules/word-drill/WordDrillView'
 
 const skills = [
@@ -58,7 +58,10 @@ export default function Home() {
       </div>
       <img src={desk} alt="" className="hidden w-[40%] md:block" />
     </section>
-    <h2 className="mt-11 mb-5">Choose a skill</h2>
+    <div className="mt-11 mb-5 flex flex-wrap gap-4 items-center justify-between">
+      <h2>Choose a skill</h2>
+      <a href="#spreadsheet" className="rounded-lg bg-emerald-900 px-4 py-3 font-bold text-white hover:underline">Open spreadsheet →</a>
+    </div>
     <div className="grid gap-6 md:grid-cols-3">
       {skills.map(skill => <SkillCard key={skill.title} {...skill} />)}
     </div>

@@ -1,17 +1,20 @@
 import TypingView from '../modules/typing/TypingView'
 import { TIMED_PASSAGES } from '../data/typing/timed'
 import { findPreset, GENERAL_PRESET } from '../data/presets'
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { useExamStore } from '../core/useExamStore'
 import Home from './home/Home'
 import Help from './help/Help'
 import Scorecard from '../modules/scorecard/ScorecardView'
 import logo from './logo.svg'
 
+const Workbook = lazy(() => import('../modules/spreadsheet/SpreadsheetView'))
+
 export default function App() {
   const route = useExamStore(state => state.activeRoute)
   const setRoute = useExamStore(state => state.setRoute)
   const active = useRef(false)
+  const dirty = useRef(false)
   const selected = useExamStore(state => state.selectedExamId)
   const result = useExamStore(state => state.lastResult)
   const preset = findPreset(selected) ?? GENERAL_PRESET
@@ -21,6 +24,13 @@ export default function App() {
   useEffect(() => {
     function navigate() {
       const target = location.hash.slice(1)
+      if (dirty.current && target !== 'spreadsheet') {
+        if (!window.confirm('Leave practice and discard your workbook?')) {
+          history.replaceState(null, '', '#spreadsheet')
+          return
+        }
+        dirty.current = false
+      }
       if (active.current && target !== 'typing') {
         if (!window.confirm('Exit this test and discard your typing?')) {
           history.replaceState(null, '', '#typing')
@@ -28,7 +38,7 @@ export default function App() {
         }
         active.current = false
       }
-      setRoute(['scorecard', 'typing'].includes(target) ? target : 'home')
+      setRoute(['scorecard', 'typing', 'spreadsheet'].includes(target) ? target : 'home')
       window.scrollTo(0, 0)
     }
     if (location.hash) navigate()
@@ -37,8 +47,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', navigate)
   }, [setRoute])
   useEffect(() => {
-    document.title = (report ? 'Scorecard' : typing ? 'Timed typing' : 'Practice') + ' • Odisha ExamLab'
-  }, [report, typing])
+    document.title = (route === 'spreadsheet' ? 'Workbook' : report ? 'Scorecard' : typing ? 'Timed typing' : 'Practice') + ' • Odisha ExamLab'
+  }, [route, report, typing])
 
   function finish(attempt) {
     active.current = false
@@ -51,6 +61,10 @@ export default function App() {
     useExamStore.getState().setSelectedExam(findPreset(result.examId)?.id ?? null)
     location.hash = 'typing'
   }
+
+  if (route === 'spreadsheet') return <Suspense fallback={<p role="status">Opening workbook…</p>}>
+    <Workbook onDirty={changed => { dirty.current = changed }} />
+  </Suspense>
 
   return <>
     <header className="border-b-2 bg-white">

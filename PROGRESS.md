@@ -1,9 +1,9 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: Awaiting confirmation for Phase 4
-- Last Completed: Phase 3 — Timed typing simulator and scoring
-- Next Action: Build and verify the spreadsheet grader and grid.
+- Active: Awaiting confirmation for Phase 4B
+- Last Completed: Phase 4A — Workbook and editing foundation
+- Next Action: Build the headless formula parser, calculation engine, dependencies and function library.
 
 ## Phase Checklist
 - [x] Phase 0: GitHub Repository Setup (git init, .gitignore, README.md, remote origin, first push)
@@ -11,12 +11,23 @@
 - [x] Phase 2: src/core/ (useExamStore.js) & src/data/ (presets.js, sample tasks)
 - [x] Phase 3: src/modules/typing/ (Headless engine.js + verification + TypingView.jsx)
 - [ ] Phase 4: src/modules/spreadsheet/ (Headless grader.js + SpreadsheetView.jsx)
+  - [x] 4A: Virtualized grid, editing, keyboard navigation, sheets and undo/redo
+  - [ ] 4B: Formula parser, functions and recalculation
+  - [ ] 4C: Ribbon, formatting, fill, clipboard and worksheet operations
+  - [ ] 4D: Sorting, filtering, validation, conditional formatting and data tools
+  - [ ] 4E: Charts, pivots, printing and page layout
+  - [ ] 4F: XLSX/CSV, persistence and recovery
+  - [ ] 4G: Timed exam shell, palette and bilingual controls
+  - [ ] 4H: Grading, partial marks and equivalent formulas
+  - [ ] 4I: 120 drills and 12 original mock papers
+  - [ ] 4J: Results, review, performance and integration
 - [ ] Phase 5: src/modules/word-drill/ (WordDrillView.jsx + self-audit rubric)
 - [ ] Phase 6: src/modules/scorecard/ (ScorecardView.jsx + JSON export + Canvas PNG)
 - [ ] Phase 7: src/app/ Thin App Shell & Module Integration
 - [ ] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
 
 ## Change Log
+- Phase 4A: Added a lazy-loaded, session-only workbook and retained the separate spreadsheet warm-up. Documented the sparse model and navigation guard. Formula entries remain raw until 4B.
 - Phase 3: Added English and Odia timed tests, a pure scoring engine, editing rules, persisted scores and retry. Documented practice formulas, weak keys, timing and result fields in CONTRACTS.md. All 12 Node tests and the production build passed. Chromium checks covered accelerated expiry, composition, editing modes, persistence, warm-ups and responsive layouts. Detailed reports and exports remain in Phase 6.
 - Phase 2: Added local persistence, practice preset selection and English/Odia warm-ups. Documented findPreset and sample task formats in CONTRACTS.md. Build, four Node tests and Chromium checks at 360, 768 and 1280 pixels passed. Targets are illustrative. Warm-ups remain unscored.
 - Phase 1: Adopted the React view and Zustand contracts. Added the Vite entry point, Tailwind plugin, module folders and local warm-ups. The scored view APIs and persistence remain scheduled for Phases 2–7. Production build and Chromium interaction checks passed at 360, 768 and 1280 pixels.

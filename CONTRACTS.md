@@ -46,10 +46,12 @@
   - onComplete receives the engine fields plus { type: 'typing', examId, language, durationSec, completedAt } with an ISO deadline. The shell calls saveResult once. Raw attempts stay in memory. General practice uses GENERAL_PRESET when selectedExamId is null.
 
 ## 4. src/modules/spreadsheet/
-- Grader (grader.js — pure JS, zero React/DOM):
+- Phase 4A: #spreadsheet loads <SpreadsheetView onDirty={handler} /> for session-only practice. The optional handler receives a boolean for the navigation guard. Warmup.jsx keeps the original taskSpec exercise separate.
+- workbook/model.js exports createBook() and reduceBook(book, action). Each sheet has an id, name and sparse rows[row][column] of raw strings. Coordinates are zero-based, with A1 through IV10000 shown in the UI. Missing cells read as empty strings. Formula evaluation begins in 4B.
+- Planned grader (grader.js — pure JS, zero React/DOM):
   gradeSpreadsheet({ taskSpec, userCells })
   Returns: { score, maxScore, checks: [{ cell, expectedFormula, actualFormula, expectedVal, actualVal, passed }] }
-- Component (SpreadsheetView.jsx):
+- Planned scored mode (SpreadsheetView.jsx):
   <SpreadsheetView taskSpec={taskSpec} onComplete={(result) => {}} />
 
 ## 5. src/modules/word-drill/
