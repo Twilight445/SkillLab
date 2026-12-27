@@ -26,6 +26,12 @@
     highlightCurrentWord: true
   }
 
+### Sample data
+- findPreset(id) returns the matching practice preset or undefined. Targets are illustrative.
+- src/data/typing/passages.js exports PASSAGES with en and or arrays of strings.
+- src/data/spreadsheet/tasks.js exports SPREADSHEET_TASKS with { id, prompt, cells, checks: [{ cell, expectedFormula, expectedVal }] }.
+- src/data/word-drill/tasks.js exports WORD_TASKS with { id, prompt, heading, rubric: { bold, center } }.
+
 ## 3. src/modules/typing/
 - Engine (engine.js — pure JS, zero React/DOM):
   evaluateTyping({ referenceText, typedText, durationSec, preset })

@@ -1,11 +1,17 @@
 import { useState } from 'react'
+import { useExamStore } from '../../core/useExamStore'
+import { findPreset } from '../../data/presets'
+import { PASSAGES } from '../../data/typing/passages'
 
-export default function TypingView({ passage = 'The train from Puri reached Cuttack at 9:15 a.m.' }) {
+export default function TypingView({ preset, passage: supplied }) {
+  const selected = useExamStore(state => findPreset(state.selectedExamId))
+  const language = (preset ?? selected)?.language ?? 'en'
+  const passage = supplied ?? PASSAGES[language][0]
   const [text, setText] = useState('')
   return <>
     <p>Copy the sentence exactly, including punctuation.</p>
-    <blockquote className="my-4 bg-violet-100 p-4">{passage}</blockquote>
-    <textarea aria-label="Your passage" spellCheck="false" rows={3} value={text}
+    <blockquote lang={language} className="my-4 bg-violet-100 p-4">{passage}</blockquote>
+    <textarea lang={language} aria-label="Your passage" spellCheck="false" rows={3} value={text}
       onChange={event => setText(event.target.value)} />
     <p role="status">{text === passage ? 'Exact match!' : passage.startsWith(text)
       ? text.length + ' of ' + passage.length + ' characters' : 'Check the spelling, spaces and punctuation.'}</p>

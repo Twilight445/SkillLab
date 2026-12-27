@@ -1,3 +1,4 @@
+import ExamPicker from '../exam-picker/ExamPicker'
 import { useRef, useState } from 'react'
 import desk from './desk.svg'
 import Typing from '../../modules/typing/TypingView'
@@ -53,6 +54,7 @@ export default function Home() {
         <div className="text-xs font-bold uppercase tracking-[.15em]">Odisha competitive exams</div>
         <h1 className="mt-3 text-[clamp(2.5rem,5.1vw,4.25rem)] leading-[1.08] font-black tracking-[-.055em]">Skill test practice</h1>
         <p className="max-w-lg sm:text-lg">Build your computer skills for OSSC, OSSSC, OPSC and Odisha High Court exams.</p>
+        <ExamPicker />
       </div>
       <img src={desk} alt="" className="hidden w-[40%] md:block" />
     </section>

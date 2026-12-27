@@ -15,7 +15,9 @@ The planned exam presets cover OSSC CGLRE, OSSSC Junior Assistant, PEO and RI, O
 
 ## Development
 
-The React 19 scaffold includes three untimed warm-ups. They clear when closed. Scored tests and persisted results are planned for later phases.
+The three untimed warm-ups clear when closed. Choose a practice preset to see sample typing targets or select Odia for an Odia passage. Targets are illustrative. The browser remembers the preset and current page when local storage is available. Warm-ups do not produce scores.
+
+Run `node --test` to check the sample data and Zustand persistence.
 
 Use Node.js 22.12+ or 24 LTS. Run `npm ci` to install dependencies and `npm run dev` to start Vite. Run `npm run build` to generate the static site in `dist/`, then `npm run preview` to check it locally.
 

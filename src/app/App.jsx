@@ -1,20 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { useExamStore } from '../core/useExamStore'
 import Home from './home/Home'
 import Help from './help/Help'
 import Scorecard from '../modules/scorecard/ScorecardView'
 import logo from './logo.svg'
 
 export default function App() {
-  const [hash, setHash] = useState(location.hash)
-  const report = hash === '#scorecard'
+  const route = useExamStore(state => state.activeRoute)
+  const setRoute = useExamStore(state => state.setRoute)
+  const report = route === 'scorecard'
   useEffect(() => {
     function navigate() {
-      setHash(location.hash)
+      setRoute(location.hash === '#scorecard' ? 'scorecard' : 'home')
       window.scrollTo(0, 0)
     }
+    if (location.hash) navigate()
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
-  }, [])
+  }, [setRoute])
   useEffect(() => {
     document.title = (report ? 'Scorecard' : 'Practice') + ' • Odisha ExamLab'
   }, [report])

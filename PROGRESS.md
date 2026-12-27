@@ -1,14 +1,14 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: Awaiting confirmation for Phase 2
-- Last Completed: Phase 1 — React scaffold and folder skeletons
-- Next Action: Implement the persisted Zustand exam store, exam presets and sample tasks.
+- Active: Awaiting confirmation for Phase 3
+- Last Completed: Phase 2 — Zustand store, presets and sample tasks
+- Next Action: Build and verify the headless typing engine and timed TypingView.
 
 ## Phase Checklist
 - [x] Phase 0: GitHub Repository Setup (git init, .gitignore, README.md, remote origin, first push)
 - [x] Phase 1: Vite + React 19 + Tailwind CSS v4 + Zustand Scaffold & Folder Skeletons
-- [ ] Phase 2: src/core/ (useExamStore.js) & src/data/ (presets.js, sample tasks)
+- [x] Phase 2: src/core/ (useExamStore.js) & src/data/ (presets.js, sample tasks)
 - [ ] Phase 3: src/modules/typing/ (Headless engine.js + verification + TypingView.jsx)
 - [ ] Phase 4: src/modules/spreadsheet/ (Headless grader.js + SpreadsheetView.jsx)
 - [ ] Phase 5: src/modules/word-drill/ (WordDrillView.jsx + self-audit rubric)
@@ -17,6 +17,7 @@
 - [ ] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
 
 ## Change Log
+- Phase 2: Added local persistence, practice preset selection and English/Odia warm-ups. Documented findPreset and sample task formats in CONTRACTS.md. Build, four Node tests and Chromium checks at 360, 768 and 1280 pixels passed. Targets are illustrative. Warm-ups remain unscored.
 - Phase 1: Adopted the React view and Zustand contracts. Added the Vite entry point, Tailwind plugin, module folders and local warm-ups. The scored view APIs and persistence remain scheduled for Phases 2–7. Production build and Chromium interaction checks passed at 360, 768 and 1280 pixels.
 - Phase 0: Confirmed the original setup on Twilight445/SkillLab at commit 0785b90.
 - 2026-12-27: Initialized AGENTS.md, CONTRACTS.md, and PROGRESS.md (Vite + React 19 + Tailwind v4 + Zustand + Phase 0 GitHub Setup).
