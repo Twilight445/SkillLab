@@ -14,6 +14,10 @@ At expiry, review speed, accuracy and frequent mistakes or retry the same preset
 
 Choose **Open spreadsheet** to edit a blank workbook. Type a cell address or range in the address box and press Enter. F2 edits the current cell. Tab moves right and Enter moves down. Use Ctrl+Z and Ctrl+Y for undo and redo.
 
+Select a range to change fonts, colours, alignment, borders or number formats. Merge requires all cells except the top-left one to be empty. The Cells menu inserts or deletes a single row or column at the active cell.
+
+Drag the green handle down or right to repeat a selection with adjusted formulas. Ctrl+D fills from the first row and Ctrl+R from the first column. The ribbon copies within the workbook. Ctrl+C and Ctrl+V also transfer tab-separated text. Unmerge before copying or filling. Range operations support up to 10,000 cells at a time.
+
 The workbook lasts until you leave or reload the page. Enter 20000 in A1, `=A1*12%` in B1 and `=SUM(A1:B1)` in C1. C1 should show 22400. Change A1 to 25000 and the total updates to 28000.
 
 Type `=SU` and press Tab to complete SUM. Drag across cells to insert a range, close the parenthesis and press Enter. Use F4 with the caret on a reference to cycle between relative, absolute and mixed references. Alt+= suggests an AutoSum range. **Show formulas** or Ctrl+grave toggles the grid between formulas and results.

@@ -1,9 +1,9 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: Awaiting confirmation for Phase 4C
-- Last Completed: Phase 4B — Spreadsheet formula calculation engine
-- Next Action: Add the ribbon, formatting, fill handle, clipboard and worksheet operations.
+- Active: Paused at the spreadsheet MVP
+- Last Completed: Phase 4C — Spreadsheet MVP
+- Next Action: Await user direction before expanding the MVP.
 
 ## Phase Checklist
 - [x] Phase 0: GitHub Repository Setup (git init, .gitignore, README.md, remote origin, first push)
@@ -13,7 +13,7 @@
 - [ ] Phase 4: src/modules/spreadsheet/ (Headless grader.js + SpreadsheetView.jsx)
   - [x] 4A: Virtualized grid, editing, keyboard navigation, sheets and undo/redo
   - [x] 4B: Formula parser, functions and recalculation
-  - [ ] 4C: Ribbon, formatting, fill, clipboard and worksheet operations
+  - [x] 4C MVP: Core formatting, merge, formula fill, copy/paste and row/column insertion and deletion
   - [ ] 4D: Sorting, filtering, validation, conditional formatting and data tools
   - [ ] 4E: Charts, pivots, printing and page layout
   - [ ] 4F: XLSX/CSV, persistence and recovery
@@ -27,6 +27,7 @@
 - [ ] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
 
 ## Change Log
+- Phase 4C: Delivered the MVP only. Documented range and worksheet operations. Production build and 117 Node tests passed. Advanced clipboard tools, automatic series, resizing, freeze panes and later milestones remain deferred.
 - Phase 4B: Added the headless engine, 86 registered functions, cached worker recalculation, cross-sheet references and formula editing tools. Documented the engine and worker contracts. All 112 Node tests and the production build passed. Chromium verified range entry, AutoSum, F4, formula display, error recovery, sheet renaming, the 10,000-cell worker case, workbook navigation, warm-ups and timed typing.
 - Phase 4A: Added a lazy-loaded, session-only workbook and retained the separate spreadsheet warm-up. Documented the sparse model and navigation guard. Formula entries remain raw until 4B.
 - Phase 3: Added English and Odia timed tests, a pure scoring engine, editing rules, persisted scores and retry. Documented practice formulas, weak keys, timing and result fields in CONTRACTS.md. All 12 Node tests and the production build passed. Chromium checks covered accelerated expiry, composition, editing modes, persistence, warm-ups and responsive layouts. Detailed reports and exports remain in Phase 6.

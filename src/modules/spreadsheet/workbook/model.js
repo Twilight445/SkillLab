@@ -95,6 +95,8 @@ export function reduceBook(book, action) {
   const index = sheets.findIndex(sheet => sheet.id === current)
   const sheet = sheets[index]
   switch (action.type) {
+    case 'batch':
+      return { ...book, sheets:action.sheets, past:[...past.slice(-79),snapshot(book)], future:[] }
     case 'switch':
       return sheets.some(item => item.id === action.id) ? { ...book, current: action.id } : book
     case 'write':
@@ -106,7 +108,7 @@ export function reduceBook(book, action) {
     case 'duplicate': {
       while (!validName(sheets, 'Sheet' + nextId)) nextId++
       current = nextId++
-      sheets.splice(index + 1, 0, { id: current, name: 'Sheet' + current,
+      sheets.splice(index + 1, 0, { ...(action.type === 'duplicate' ? sheet : {}), id: current, name: 'Sheet' + current,
         rows: action.type === 'duplicate' ? sheet.rows : {} })
       break
     }

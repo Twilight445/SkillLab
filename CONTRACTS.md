@@ -46,6 +46,8 @@
   - onComplete receives the engine fields plus { type: 'typing', examId, language, durationSec, completedAt } with an ISO deadline. The shell calls saveResult once. Raw attempts stay in memory. General practice uses GENERAL_PRESET when selectedExamId is null.
 
 ## 4. src/modules/spreadsheet/
+- Phase 4C MVP: sheets may include sparse styles[row][column] and merges (inclusive top, bottom, left, right rectangles). The top-left cell owns merged content. A batch action replaces sheets in one undo step. Formatting never changes raw input.
+- copyRange and changeRange use rectangular snapshots with source coordinates for relative formula translation. Formatting, copy, paste and fill accept up to 10,000 cells per operation. restructure(sheets, current, axis, at, delta) inserts or deletes one row or column and updates dependent references across sheets.
 - Phase 4A: #spreadsheet loads <SpreadsheetView onDirty={handler} /> for session-only practice. The optional handler receives a boolean for the navigation guard. Warmup.jsx keeps the original taskSpec exercise separate.
 - workbook/model.js exports createBook() and reduceBook(book, action). Each sheet has an id, name and sparse rows[row][column] of raw strings. Coordinates are zero-based, with A1 through IV10000 shown in the UI. Missing cells read as empty strings. Sheet renames and deletions update explicit references in the same undo step.
 - Phase 4B: engine/index.js is the headless public API. Formula inputs include the leading equals sign. Use the same timestamp (milliseconds since the Unix epoch, UTC calendar fields) for all calculations in an examination.
