@@ -1,9 +1,9 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: Paused at the spreadsheet MVP
-- Last Completed: Phase 4C — Spreadsheet MVP
-- Next Action: Await user direction before expanding the MVP.
+- Active: Paused after Phase 4D MVP
+- Last Completed: Phase 4D — Tabbed ribbon and data tools MVP
+- Next Action: Await confirmation before Phase 4E (charts, pivots and page layout).
 
 ## Phase Checklist
 - [x] Phase 0: GitHub Repository Setup (git init, .gitignore, README.md, remote origin, first push)
@@ -14,7 +14,7 @@
   - [x] 4A: Virtualized grid, editing, keyboard navigation, sheets and undo/redo
   - [x] 4B: Formula parser, functions and recalculation
   - [x] 4C MVP: Core formatting, merge, formula fill, copy/paste and row/column insertion and deletion
-  - [ ] 4D: Sorting, filtering, validation, conditional formatting and data tools
+  - [x] 4D MVP: Tabbed ribbon, sorting, filter preview, validation, conditional formatting and duplicate removal
   - [ ] 4E: Charts, pivots, printing and page layout
   - [ ] 4F: XLSX/CSV, persistence and recovery
   - [ ] 4G: Timed exam shell, palette and bilingual controls
@@ -35,3 +35,5 @@
 - Phase 1: Adopted the React view and Zustand contracts. Added the Vite entry point, Tailwind plugin, module folders and local warm-ups. The scored view APIs and persistence remain scheduled for Phases 2–7. Production build and Chromium interaction checks passed at 360, 768 and 1280 pixels.
 - Phase 0: Confirmed the original setup on Twilight445/SkillLab at commit 0785b90.
 - 2026-12-27: Initialized AGENTS.md, CONTRACTS.md, and PROGRESS.md (Vite + React 19 + Tailwind v4 + Zustand + Phase 0 GitHub Setup).
+
+- Phase 4D MVP: Added five collapsible ribbon tabs and selected-range data tools. Documented processRange and cell rules. Build, 121 Node tests and Chromium checks passed. Filtering is a read-only preview. In-grid filters and multi-key sorting are deferred.

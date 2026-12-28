@@ -84,5 +84,5 @@ export function useTools({ sheet, book, anchor, range, command, select }) {
     else return false
     return true
   }
-  return { style, format, merge, merged, copy, paste, fill, shift, shortcut, notice, copied:!!clipboard }
+  return { apply, setNotice, style, format, merge, merged, copy, paste, fill, shift, shortcut, notice, copied:!!clipboard }
 }

@@ -1,3 +1,4 @@
+import { matches } from '../data-tools/rules'
 import { cellStyle as appearance, display, mergedAt, step, styleAt } from '../formatting/cells'
 import { literal } from '../engine/evaluator/coercion'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -110,6 +111,7 @@ export default function Grid({ sheet, tools, grid, rows, anchor, reveal: end, ra
           const merged = mergedAt(sheet,r,c)
           if (merged && (merged.top !== r || merged.left !== c)) return null
           const style = styleAt(sheet,r,c)
+          const fill = style.condition && matches(computed ?? raw,style.condition) ? style.condition.color : style.fill
           const value = display(raw,computed,show,style.format)
           const numeric = typeof (computed ?? literal(raw)) === 'number'
           const tint = colors.find(b => r >= b.top && r <= b.bottom && c >= b.left && c <= b.right)?.color
@@ -118,7 +120,7 @@ export default function Grid({ sheet, tools, grid, rows, anchor, reveal: end, ra
           return <div role="gridcell" id={'cell-' + id} key={c} aria-colindex={c + 1}
             aria-selected={inCol(c) && inRow(r)} aria-label={id + ' ' + value}
             className="data-cell" data-current={current}
-            style={{ ...cellStyle(r, c), ...appearance(style,numeric,zoom), backgroundColor: tint ? tint + '22' : style.fill,
+            style={{ ...cellStyle(r, c), ...appearance(style,numeric,zoom), backgroundColor: tint ? tint + '22' : fill,
               boxShadow: tint && 'inset 0 0 0 1px ' + tint }}
             onPointerDown={e => {
               if (e.button !== 0) return

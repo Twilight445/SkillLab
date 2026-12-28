@@ -1,3 +1,6 @@
+import { Undo2, Redo2, Sheet, CircleHelp } from 'lucide-react'
+import DataDialog from './data-tools/DataDialog'
+import { validate } from './data-tools/rules'
 import Tools from './ribbon/Tools'
 import { useTools } from './ribbon/useTools'
 import { mergedAt, step } from './formatting/cells'
@@ -39,6 +42,8 @@ export default function SpreadsheetView({ onDirty }) {
   const [positions, setPositions] = useState({})
   const [edit, setEdit] = useState(null)
   const [zoom, setZoom] = useState(100)
+  const [mode,setMode] = useState(null)
+  const [lines,setLines] = useState(true)
   const grid = useRef(null)
   const help = useRef(null)
   const returnFocus = useRef(false)
@@ -105,7 +110,17 @@ export default function SpreadsheetView({ onDirty }) {
   }
 
   function finish(save = true) {
-    if (edit && save) dispatch({ type: 'write', point: anchor, value: edit.text })
+    if (edit && save) {
+      try {
+        validate(edit.text,tools.style.validation)
+        tools.setNotice('')
+        dispatch({ type: 'write', point: anchor, value: edit.text })
+      } catch (error) {
+        tools.setNotice(address(anchor) + ' · ' + error.message)
+        setEdit(null)
+        return false
+      }
+    }
     setEdit(null)
   }
 
@@ -174,7 +189,7 @@ export default function SpreadsheetView({ onDirty }) {
       if (!['Escape', 'Enter', 'Tab'].includes(e.key)) return
       e.preventDefault()
       const direction = e.shiftKey ? -1 : 1
-      finish(e.key !== 'Escape')
+      if (finish(e.key !== 'Escape') === false) { returnFocus.current = true; return }
       const point = e.key === 'Escape' ? anchor : e.key === 'Enter'
         ? step(sheet, anchor, direction, 0) : step(sheet, anchor, 0, direction)
       // Let React unmount the editor before moving focus to avoid a second blur commit.
@@ -189,6 +204,7 @@ export default function SpreadsheetView({ onDirty }) {
   }
 
   function shortcut(e) {
+    if (e.target.closest('dialog')) return
     if (!edit && e.altKey && e.key === '=') {
       e.preventDefault()
       sum()
@@ -210,21 +226,20 @@ export default function SpreadsheetView({ onDirty }) {
     command({ type: key === 'y' || e.shiftKey ? 'redo' : 'undo' })
   }
 
-  return <main className="workbook" onKeyDown={shortcut}>
-    <div className="flex items-center justify-between gap-3 bg-emerald-900 px-4 py-3 text-white">
-      <a className="font-bold hover:underline" href="#home">← Practice</a>
-      <h1 className="text-base font-bold">Workbook 1</h1>
-      <button onClick={() => help.current.showModal()}>Help</button>
-    </div>
-    <div className="flex flex-wrap gap-1 px-2 items-center py-1">
-      <button disabled={!book.past.length} onClick={() => command({ type: 'undo' })}>↶ Undo</button>
-      <button disabled={!book.future.length} onClick={() => command({ type: 'redo' })}>↷ Redo</button>
-      <button onClick={() => command({ type: 'clear', range })}>Clear contents</button>
-      <button onClick={sum} title="Alt + =">Σ AutoSum</button>
-      <button className="rounded aria-pressed:bg-emerald-100" aria-pressed={show} onClick={() => setShow(!show)}>Show formulas</button>
-      <span className="ml-auto px-2 text-xs text-slate-600" role="status">Session only · {calculation.failed ? 'Calculation unavailable' : calculation.busy ? 'Calculating…' : 'Auto calculation'}</span>
-    </div>
-    <Tools {...tools} />
+  return <main data-lines={lines} className="workbook" onKeyDown={shortcut}>
+    <header className="book-title">
+      <a href="#home"><Sheet size={19}/> Practice</a>
+      <button aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!book.past.length} onClick={() => command({type:'undo'})}><Undo2 size={17}/></button>
+      <button aria-label="Redo" title="Redo (Ctrl+Y)" disabled={!book.future.length} onClick={() => command({type:'redo'})}><Redo2 size={17}/></button>
+      <h1>Workbook 1</h1>
+      <span role="status">Session only · {calculation.failed ? 'Calculation unavailable' : calculation.busy ? 'Calculating…' : 'Auto calculation'}</span>
+      <button onClick={() => help.current.showModal()}><CircleHelp size={16}/> Help</button>
+    </header>
+    <Tools {...tools} {...{ command, sum, show, lines, zoom, setZoom }} open={setMode}
+      clear={() => command({type:'clear',range})} busy={calculation.busy || calculation.failed}
+      insert={text => { begin('cell',text); insertion.current = text.length }}
+      toggleLines={() => setLines(!lines)} toggleShow={() => setShow(!show)} />
+    {mode && <DataDialog {...{mode,range,sheet,results}} apply={tools.apply} close={() => { setMode(null); grid.current?.focus({ preventScroll:true }) }}/>}
     {tools.notice && <div role="status" className="px-3 py-1 text-xs bg-amber-50">{tools.notice}</div>}
     <FormulaBar {...{ anchor, begin, editor, select, edit, activeEditor }} value={editor.value}
       finish={save => { returnFocus.current = true; finish(save) }} />
@@ -236,7 +251,7 @@ export default function SpreadsheetView({ onDirty }) {
       <span>{edit ? 'Editing' : 'Ready'} · {address(anchor)}{address(end) !== address(anchor) && ':' + address(end)}</span>
       <span className="ml-auto">Count: {stats.count}</span><span>Sum: {stats.sum}</span><span>Average: {stats.average}</span>
       <select aria-label="Zoom" className="bg-emerald-950" value={zoom} onChange={e => setZoom(Number(e.target.value))}>
-        {[50, 75, 90, 100, 125, 150, 200].map(n => <option key={n} value={n}>{n}%</option>)}
+        {[50, 75, 90, 100, 125, 150, 175, 200].map(n => <option key={n} value={n}>{n}%</option>)}
       </select>
     </div>
     <dialog ref={help} aria-label="Workbook help">
@@ -246,6 +261,7 @@ export default function SpreadsheetView({ onDirty }) {
       <p>Use Ctrl+Z to undo and Ctrl+Y to redo. This practice workbook clears when you leave. Start formulas with = and press Tab to complete a suggested function. Click or drag over cells to insert a reference. F4 changes reference locks. Alt+= starts AutoSum. Ctrl+grave toggles formulas.</p>
       <p>Use Ctrl+B, Ctrl+I and Ctrl+U for text styles. Select a range and press Ctrl+D or Ctrl+R to fill from its first row or column. Drag the green corner down or right to repeat cells. Use the Cells menu to insert or delete the active row or column.</p>
       <p>The Copy and Paste buttons work within the workbook. Ctrl+C and Ctrl+V also transfer tab-separated text. Unmerge before pasting or filling.</p>
+      <p>Select the whole table before sorting or removing duplicates. Filter shows matching rows without changing the sheet. Data validation checks new input. Use Home for conditional formatting.</p>
       <form method="dialog"><button className="action">Got it</button></form>
     </dialog>
   </main>

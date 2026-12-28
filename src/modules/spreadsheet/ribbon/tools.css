@@ -1,17 +1,58 @@
-.sheet-tools {
-  display:flex;
-  gap:6px;
-  overflow-x:auto;
-  padding:6px 8px;
-  border-block:1px solid #d7e0dd;
-  font-size:13px;
-}
-.sheet-tools > div { display:flex; align-items:center; gap:3px; padding-right:6px; border-right:1px solid #cedbd6 }
-.sheet-tools select { border:1px solid #ccd7d2; padding:4px; border-radius:4px; background:white; max-width:105px }
-.sheet-tools button { padding:5px 7px; border-radius:4px; min-width:26px }
-.sheet-tools button[aria-pressed=true] { background:#caecde; color:#004933 }
-.sheet-tools label { text-align:center; font-weight:bold; line-height:1; cursor:pointer }
-.sheet-tools input[type=color] { width:26px; height:13px; padding:0; border:0; cursor:pointer }
 .sheet-grid .data-cell[aria-selected=true]:not([data-current=true]) { background-image:linear-gradient(#00855924,#00855924) }
 .sheet-grid .data-cell[data-current=true] { font-variant-numeric:tabular-nums }
 .sheet-grid .fill-grip { position:absolute; z-index:2; background:#008559; border:1px solid white; width:10px; height:10px; cursor:crosshair }
+.book-title, .book-title a, .book-title button, .ribbon-tabs, .ribbon-tabs [role=tablist],
+.sheet-tools:not([hidden]), .sheet-tools section > div, .sheet-tools .stack > div, .sheet-tools button {
+  display:flex; align-items:center;
+}
+.book-title { background:#146447; color:white; padding:3px 12px; font-size:13px; }
+.book-title a { gap:7px; padding-right:15px; margin-right:6px; border-right:1px solid #ffffff50; font-weight:600 }
+.book-title a:hover { text-decoration:underline }
+.workbook .book-title button { padding:7px; gap:6px; border-radius:4px }
+.book-title h1 { position:absolute; left:50%; transform:translateX(-50%); font-weight:600; font-size:14px }
+.book-title span { margin-left:auto; margin-right:10px; font-size:12px; color:#e2fff3 }
+.ribbon-tabs { padding:0 10px; background:#f4f7f6; justify-content:space-between; border-bottom:1px solid #dfe6e3 }
+.ribbon-tabs [role=tablist] { overflow-x:auto }
+.workbook .ribbon-tabs button { padding:6px 15px; font-weight:400; font-size:13px; border-bottom:3px solid transparent }
+.workbook .ribbon-tabs [aria-selected=true] { color:#09613e; border-color:#148356; font-weight:700 }
+.sheet-tools { overflow-x:auto; flex-shrink:0; padding:6px 0 4px; font-size:12px; color:#233534; border-bottom:1px solid #ccd9d3; scrollbar-width:thin }
+.sheet-tools section { padding:0 11px; border-right:1px solid #dce3df; flex:none }
+.sheet-tools section > div { gap:5px; height:61px }
+.sheet-tools small { display:block; text-align:center; font-size:11px; color:#586960; margin-top:2px }
+.sheet-tools .stack { display:grid; gap:3px }
+.sheet-tools .stack > div { gap:2px; justify-content:space-between }
+.sheet-tools select { height:25px; border:1px solid #c5d0cb; padding:2px 4px; border-radius:3px; background:white; max-width:124px }
+.workbook .sheet-tools button, .sheet-tools label { gap:5px; padding:5px; border-radius:4px; min-width:26px; font-weight:500; line-height:1.15 }
+.workbook .sheet-tools .tall { flex-direction:column; justify-content:center; height:61px; max-width:88px; white-space:normal; gap:3px; padding:1px 5px }
+.sheet-tools .tall svg { color:#107651; flex:none }
+.sheet-tools section:nth-child(odd) .tall:nth-child(even) svg { color:#2969a5 }
+.sheet-tools section:nth-child(odd) .tall:first-child svg { color:#af6710 }
+.sheet-tools button[aria-pressed=true] { background:#cfebdc; color:#004933; box-shadow:inset 0 0 0 1px #83bca5 }
+.sheet-tools label { display:grid; position:relative; gap:0; padding-block:2px; cursor:pointer }
+.sheet-tools label:focus-within { outline:2px solid #148356 }
+.workbook .sheet-tools input[type=color] { width:18px; height:5px; padding:0; border:0; cursor:pointer }
+.sheet-tools label::after { content:""; position:absolute; inset:0 }
+.sheet-tools input[type=color]::-webkit-color-swatch-wrapper { padding:0 }
+.sheet-tools input[type=color]::-webkit-color-swatch { border:0 }
+.workbook[data-lines=false] .data-cell { border-color:transparent }
+.workbook .data-dialog { width:min(440px,94vw); padding:20px; overflow:auto }
+.data-dialog h2 { color:#115f46; font-weight:650; margin-bottom:14px }
+.data-dialog form { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) }
+.data-dialog label, .data-dialog footer { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.data-dialog select, .data-dialog input:not([type=checkbox]) { margin-left:auto; min-width:0; max-width:100%; border:1px solid #bacdc5; border-radius:4px; padding:5px; width:175px }
+.data-dialog footer { justify-content:flex-end }
+.data-dialog th,.data-dialog td { padding:4px 10px; border:1px solid #dce3df; white-space:nowrap }
+.data-dialog th { background:#e4f3ec }
+@media (max-width:740px) {
+  .book-title span { display:none }
+  .book-title h1 { position:static; transform:none; margin:auto; font-size:12px }
+  .workbook .ribbon-tabs button { padding:6px 7px; font-size:12px }
+  .ribbon-tabs { padding:0 4px }
+  .book-title { padding-inline:4px }
+}
+.workbook .data-dialog { border:1px solid #becdc7; border-radius:9px; box-shadow:0 12px 45px #0b2d2440 }
+.data-dialog h2 { font-size:18px; line-height:1.4 }
+.data-dialog input[type=checkbox] { width:16px; height:16px; accent-color:#146447 }
+.data-dialog footer button { margin:0; border-radius:5px; font-size:13px }
+.data-dialog footer .action { color:white; background:#146447; border:none }
+.workbook .data-dialog footer .action:hover { background:#0b5137; transform:none }

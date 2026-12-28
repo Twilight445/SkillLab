@@ -1,3 +1,4 @@
+import { validate } from '../data-tools/rules.js'
 import { translateFormula } from '../engine/parser/references.js'
 import { styleAt, intersects } from '../formatting/cells.js'
 import { read, ROWS, COLS } from '../workbook/model.js'
@@ -32,7 +33,7 @@ export function pasteBox(cells, {r,c}) {
 }
 
 // Use the original selection as an immutable source, even when it overlaps the destination.
-export function changeRange(sheet, box, { cells, patch }) {
+export function changeRange(sheet, box, { cells, patch, moving = false }) {
   checkRange(box)
   if (cells && sheet.merges?.some(m => intersects(m,box))) throw Error('Unmerge the destination before pasting.')
   const rows = cells ? { ...sheet.rows } : sheet.rows
@@ -42,13 +43,19 @@ export function changeRange(sheet, box, { cells, patch }) {
     const row = cells && { ...rows[r] }
     for (let c=box.left; c<=box.right; c++) {
       if (patch) {
-        if (patch.reset) delete rowStyles[c]
+        if (patch.reset) {
+          const validation = rowStyles[c]?.validation
+          if (validation) rowStyles[c] = { validation }
+          else delete rowStyles[c]
+        }
         else rowStyles[c] = { ...rowStyles[c], ...patch }
         continue
       }
       const source = cells[(r-box.top)%cells.length]
       const item = source[(c-box.left)%source.length]
-      if (item.style) rowStyles[c] = item.style
+      const rule = !moving && rowStyles[c]?.validation
+      if (rule) validate(item.raw,rule)
+      if (item.style) rowStyles[c] = rule ? { ...item.style,validation:rule } : item.style
       if (!item.raw) delete row[c]
       else row[c] = item.r != null && item.raw.startsWith('=')
         ? translateFormula({ formula:item.raw, rowOffset:r-item.r, columnOffset:c-item.c })
