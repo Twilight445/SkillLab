@@ -1,8 +1,8 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: PowerPoint MVP complete. Spreadsheet work paused after 4D.
-- Last Completed: Phase 5B — PowerPoint practice MVP
+- Active: Unified scorecard complete. Spreadsheet work paused after 4D.
+- Last Completed: Phase 6 — Unified scorecard and exports
 - Next Action: Await user direction. Keep spreadsheet phases 4E–4J deferred.
 
 ## Phase Checklist
@@ -23,7 +23,7 @@
   - [ ] 4J: Results, review, performance and integration
 - [x] Phase 5 MVP: src/modules/word-drill/ (WordDrillView.jsx + self-audit rubric)
 - [x] Phase 5B MVP: Presentation editor, slide show and self-assessment
-- [ ] Phase 6: src/modules/scorecard/ (ScorecardView.jsx + JSON export + Canvas PNG)
+- [x] Phase 6: src/modules/scorecard/ (ScorecardView.jsx + JSON export + Canvas PNG)
 - [ ] Phase 7: src/app/ Thin App Shell & Module Integration
 - [ ] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
 
@@ -42,3 +42,5 @@
 - Phase 5 MVP: Added #word, two editable formatting drills with checklists, manual scoring, saved results and retry. Retained the warm-up. Updated the task and result contracts. Build and 123 Node tests passed. Chromium verified editing, lists, undo/redo, discard protection, score persistence, retry and narrow layout. Documents are session-only.
 
 - Phase 5B MVP: Added the #presentation route, Chilika Lake assignment, editable slides, themes, layouts, bullets, slide show and saved self-scores. Documented deck and score contracts. Build and 126 tests passed. Chromium verified editing, reordering, slide show, discard protection, deletion, submission, persistence, retry and narrow layout. Slides are session-only.
+
+- Phase 6: Added saved attempt selection and selected-result retry, Canvas PNG reports and JSON diagnostics for typing, Word and PowerPoint. Documented report inputs and downloads. Workbook practice remains unscored. Production build and 130 tests passed. Chromium verified all six downloads, saved history, empty state, narrow layout and previous-attempt retries.

@@ -22,6 +22,7 @@ export default function App() {
   const retryWord = useRef(null)
   const selected = useExamStore(state => state.selectedExamId)
   const result = useExamStore(state => state.lastResult)
+  const attempts = useExamStore(state => state.history)
   const preset = findPreset(selected) ?? GENERAL_PRESET
   const previous = findPreset(result?.examId) ?? GENERAL_PRESET
   const typing = route === 'typing'
@@ -78,7 +79,7 @@ export default function App() {
     window.scrollTo(0, 0)
   }
 
-  function retry() {
+  function retry(result) {
     if (result.type === 'presentation') {
       location.hash = 'presentation'
       return
@@ -118,7 +119,7 @@ export default function App() {
       </div>
     </header>
     <main className="wrap py-8 md:py-11">
-      {report ? <Scorecard result={result} preset={previous} onRetry={retry} />
+      {report ? <Scorecard history={attempts} result={result} preset={previous} onRetry={retry} />
         : typing ? <TypingView preset={preset} passage={TIMED_PASSAGES[preset.language]}
             onStart={() => { active.current = true }} onComplete={finish} />
         : <Home />}

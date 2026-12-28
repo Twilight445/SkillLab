@@ -75,7 +75,9 @@
   exportDiagnosticJson(result)
   downloadScorecardPng(result, preset)
 - Component (ScorecardView.jsx):
-  <ScorecardView result={result} preset={preset} onRetry={() => {}} />
+  <ScorecardView result={result} preset={preset} history={history} onRetry={selectedResult => {}} />
+- Optional history is ordered oldest first. The view selects the latest supported attempt by default. Selecting an earlier attempt changes the report, downloads and retry without overwriting lastResult.
+- Supported results are typing, word and presentation. PNG reports include practice targets or self-assessment details. JSON includes only the selected attempt’s diagnostic fields, excluding raw practice content. downloadScorecardPng returns a promise.
 
 ## 7. src/modules/presentation/
 - #presentation opens PresentationView with onDirty(boolean) and onComplete(result). src/data/presentation/task.js provides assignment with id, heading, slides and checklist.
