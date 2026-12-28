@@ -61,6 +61,7 @@ export default function Home() {
     <div className="mt-11 mb-5 flex flex-wrap gap-4 items-center justify-between">
       <h2>Choose a skill</h2>
       <div className="flex flex-wrap gap-3">
+        <a href="#presentation" className="rounded-lg bg-orange-800 px-4 py-3 font-bold text-white hover:underline">Open PowerPoint →</a>
         <a href="#word" className="rounded-lg bg-blue-800 px-4 py-3 font-bold text-white hover:underline">Open Word →</a>
         <a href="#spreadsheet" className="rounded-lg bg-emerald-900 px-4 py-3 font-bold text-white hover:underline">Open spreadsheet →</a>
       </div>

@@ -7,7 +7,7 @@
 - State & Actions:
   - selectedExamId: string | null
   - setSelectedExam(examId)
-  - activeRoute: 'home' | 'typing' | 'spreadsheet' | 'word' | 'scorecard'
+  - activeRoute: 'home' | 'typing' | 'spreadsheet' | 'word' | 'presentation' | 'scorecard'
   - setRoute(route)
   - lastResult: TestResult | null
   - history: TestResult[]
@@ -76,3 +76,8 @@
   downloadScorecardPng(result, preset)
 - Component (ScorecardView.jsx):
   <ScorecardView result={result} preset={preset} onRetry={() => {}} />
+
+## 7. src/modules/presentation/
+- #presentation opens PresentationView with onDirty(boolean) and onComplete(result). src/data/presentation/task.js provides assignment with id, heading, slides and checklist.
+- createDeck(assignment) returns { slides, index, theme }. editDeck(deck, action) handles change, move, add, delete and theme. Each slide has title, body, cover and bullets.
+- selfScore(assignment, marked) counts distinct checked indices. Submission adds completedAt (ISO) to { type: 'presentation', taskId, heading, checks, score, maxScore }. Only results persist. Retry restores the starter slides.

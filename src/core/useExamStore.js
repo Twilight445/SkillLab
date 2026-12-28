@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { findPreset } from '../data/presets.js'
 
-const routes = new Set(['home', 'typing', 'spreadsheet', 'word', 'scorecard'])
+const routes = new Set(['home', 'typing', 'spreadsheet', 'word', 'presentation', 'scorecard'])
 const isResult = item => item !== null && typeof item === 'object' && !Array.isArray(item)
 
 // Blocked storage and quota errors must not interrupt an exercise.

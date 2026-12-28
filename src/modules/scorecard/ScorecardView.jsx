@@ -6,8 +6,8 @@ export default function ScorecardView({ result, preset, onRetry }) {
   ]
   return <section className="panel bg-white p-6 sm:p-10">
     <h1 className="text-4xl font-bold">Scorecard</h1>
-    {result?.type === 'word' ? <>
-      <p>Word practice · {result.heading} · {new Date(result.completedAt).toLocaleString()}</p>
+    {['word','presentation'].includes(result?.type) ? <>
+      <p>{result.type === 'word' ? 'Word' : 'PowerPoint'} practice · {result.heading} · {new Date(result.completedAt).toLocaleString()}</p>
       <h2 className="mt-6">Self-assessed score {result.score} / {result.maxScore}</h2>
       <ul className="mt-5 space-y-2">{result.checks.map(({ label, done }) =>
         <li key={label}><strong className={done ? 'text-green-800' : 'text-amber-800'}>{done ? 'Done' : 'Review'}</strong> · {label}</li>
@@ -25,7 +25,7 @@ export default function ScorecardView({ result, preset, onRetry }) {
       <p>Full mistakes include skipped and extra words. Case and punctuation differences count as half a mistake per word.</p>
       <p>Weak keys: {result.weakKeys.slice(0, 10).map(({ key, count }) => key + ' × ' + count).join(', ') || 'None'}</p>
       <button className="action mr-5" onClick={onRetry}>Retry test</button>
-    </> : <p>No scored tests yet. Complete a typing test or Word drill to see your results.</p>}
+    </> : <p>No scored tests yet. Complete a typing test, Word drill or presentation to see your results.</p>}
     <a className="inline-block mt-5 font-bold underline" href="#home">Choose a skill</a>
   </section>
 }
