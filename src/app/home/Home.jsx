@@ -1,3 +1,4 @@
+import OfflineStatus from '../offline/OfflineStatus'
 import Recent from '../recent/Recent'
 import ExamPicker from '../exam-picker/ExamPicker'
 import { useRef, useState } from 'react'
@@ -70,7 +71,10 @@ export default function Home({ history = [] }) {
       </div>
       <img src={desk} alt="" className="hidden w-[40%] md:block" />
     </section>
-    <h2 className="mt-10 mb-5">Choose a skill</h2>
+    <div className="mt-10 mb-5 flex flex-wrap gap-3 items-center justify-between">
+      <h2>Choose a skill</h2>
+      <OfflineStatus />
+    </div>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {skills.map(skill => <SkillCard key={skill.title} {...skill} />)}
     </div>

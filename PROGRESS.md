@@ -1,9 +1,9 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: Dashboard integration complete. Spreadsheet work paused after 4D.
-- Last Completed: Phase 7 — Dashboard, navigation and module integration
-- Next Action: Await confirmation before Phase 8 QA and offline support. Keep spreadsheet phases 4E–4J deferred.
+- Active: Offline MVP verified. Spreadsheet work paused after 4D.
+- Last Completed: Phase 8 — QA, edge cases and offline PWA
+- Next Action: Await user direction. Keep spreadsheet phases 4E–4J deferred.
 
 ## Phase Checklist
 - [x] Phase 0: GitHub Repository Setup (git init, .gitignore, README.md, remote origin, first push)
@@ -25,7 +25,7 @@
 - [x] Phase 5B MVP: Presentation editor, slide show and self-assessment
 - [x] Phase 6: src/modules/scorecard/ (ScorecardView.jsx + JSON export + Canvas PNG)
 - [x] Phase 7: src/app/ Thin App Shell & Module Integration
-- [ ] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
+- [x] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
 
 ## Change Log
 - Phase 4C: Delivered the MVP only. Documented range and worksheet operations. Production build and 117 Node tests passed. Advanced clipboard tools, automatic series, resizing, freeze panes and later milestones remain deferred.
@@ -46,3 +46,5 @@
 - Phase 6: Added saved attempt selection and selected-result retry, Canvas PNG reports and JSON diagnostics for typing, Word and PowerPoint. Documented report inputs and downloads. Workbook practice remains unscored. Production build and 130 tests passed. Chromium verified all six downloads, saved history, empty state, narrow layout and previous-attempt retries.
 
 - Phase 7: Unified all four skill launches, warm-ups, typing presets and recent results on the dashboard. Centralized navigation and unsaved-work prompts. Added local attempt links and updated scorecard contracts. Production build and 132 tests passed. Chromium verified layouts at 360–1366 px, warm-ups, module launches, discard protection, scorecard links, reloads, retries and downloads without console errors.
+
+- Phase 8: Added the PWA manifest, icons, precaching, dashboard connectivity and installation UI, update handling and an offline smoke test. Production build and 132 Node tests passed. Chromium verified installability under /SkillLab/, offline reload, first use of all four modules, saved results and downloads with the server stopped, update waiting, disabled storage fallback and dashboard regression checks. No public deployment performed.

@@ -88,3 +88,7 @@
 - useNavigation() handles the six activeRoute values, page titles, completion, retry and discard prompts. An empty or unknown hash opens the dashboard. #scorecard opens the latest supported attempt.
 - #scorecard/N refers to the one-based chronological position in this browser’s history. Home shows the three latest supported results. Missing attempts display an unavailable message.
 - ScorecardView accepts optional initialResult (history object, null for missing, undefined for latest) and onSelect(result) to synchronize the selected attempt with the URL.
+
+## 9. src/app/offline/
+- Production only. service.js registers ./sw.js relative to the deployment directory. OfflineStatus reads snapshot() through subscribe(listener). Status is preparing, ready or unavailable. Connectivity, install prompt availability and waiting updates are independent.
+- The generated service worker precaches the app shell, lazy modules, calculation worker and static assets. Waiting releases activate after existing clients close. No automatic reload. Practice state and result storage retain their existing lifetimes.
