@@ -83,3 +83,8 @@
 - #presentation opens PresentationView with onDirty(boolean) and onComplete(result). src/data/presentation/task.js provides assignment with id, heading, slides and checklist.
 - createDeck(assignment) returns { slides, index, theme }. editDeck(deck, action) handles change, move, add, delete and theme. Each slide has title, body, cover and bullets.
 - selfScore(assignment, marked) counts distinct checked indices. Submission adds completedAt (ISO) to { type: 'presentation', taskId, heading, checks, score, maxScore }. Only results persist. Retry restores the starter slides.
+
+## 8. src/app/navigation/
+- useNavigation() handles the six activeRoute values, page titles, completion, retry and discard prompts. An empty or unknown hash opens the dashboard. #scorecard opens the latest supported attempt.
+- #scorecard/N refers to the one-based chronological position in this browser’s history. Home shows the three latest supported results. Missing attempts display an unavailable message.
+- ScorecardView accepts optional initialResult (history object, null for missing, undefined for latest) and onSelect(result) to synchronize the selected attempt with the URL.

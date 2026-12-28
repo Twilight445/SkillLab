@@ -1,3 +1,4 @@
+import Recent from '../recent/Recent'
 import ExamPicker from '../exam-picker/ExamPicker'
 import { useRef, useState } from 'react'
 import desk from './desk.svg'
@@ -7,67 +8,72 @@ import WordDrill from '../../modules/word-drill/Warmup'
 
 const skills = [
   {
-    title: 'Typing test', color: 'bg-[#dfd6ff]', Exercise: Typing,
-    description: 'Practice accuracy and punctuation with a short passage.',
+    route: 'typing', title: 'Typing test', color: 'bg-[#dfd6ff]', Exercise: Typing,
+    description: 'Test speed and accuracy in English or Odia.',
     icon: <><rect x="2" y="7" width="32" height="22" rx="4"/><path d="M8 13h1m5 0h1m5 0h1m5 0h1M8 18h1m5 0h1m5 0h1m5 0h1M12 23h12"/></>,
   },
   {
-    title: 'Spreadsheet', color: 'bg-[#bdebd1]', Exercise: Spreadsheet,
-    description: 'Work with cell references, formulas and simple calculations.',
+    route: 'spreadsheet', title: 'Spreadsheet', color: 'bg-[#bdebd1]', Exercise: Spreadsheet,
+    description: 'Practise formulas and formatting in an unscored workbook.',
     icon: <><rect x="4" y="4" width="28" height="28" rx="3"/><path d="M4 13h28M4 22h28M14 13v19M23 13v19"/></>,
   },
   {
-    title: 'Word processing', color: 'bg-[#ffcbb0]', Exercise: WordDrill,
-    description: 'Practice formatting headings and aligning text in a document.',
+    route: 'word', title: 'Word', color: 'bg-[#c8e2ff]', Exercise: WordDrill,
+    description: 'Format a notice or meeting minutes and check your work.',
     icon: <path d="M7 3h15l8 8v22H7zM22 3v9h8M13 18h11M13 23h11M13 28h6"/>,
+  },
+  {
+    route: 'presentation', title: 'PowerPoint', color: 'bg-[#ffcbb0]',
+    description: 'Build and present a slide show about Chilika Lake.',
+    icon: <path d="M2 4h32M5 4v21h26V4M18 25v5m-6 4 6-4 6 4M10 19l6-7 5 4 5-6"/>,
   },
 ]
 
-function SkillCard({ title, color, Exercise, description, icon }) {
+function SkillCard({ route, title, color, Exercise, description, icon }) {
   const dialog = useRef(null)
   const [open, setOpen] = useState(false)
   return <>
-    <button className={'panel card flex flex-col items-start p-7 text-left ' + color}
-      onClick={() => { setOpen(true); dialog.current.showModal() }} aria-haspopup="dialog">
-      <svg width="46" height="46" viewBox="0 0 36 36" fill="none" stroke="currentColor"
-        strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
-      <span className="mt-5 text-[1.65rem] font-bold tracking-tight">{title}</span>
-      <span className="mb-7 mt-1 leading-relaxed">{description}</span>
-      <span className="mt-auto flex w-full items-center justify-between font-bold">Try warm-up
-        <span className="circle bg-white text-2xl" aria-hidden="true">→</span>
-      </span>
-    </button>
-    <dialog ref={dialog} aria-label={title} onClose={() => setOpen(false)}>
+    <article className={'panel card flex flex-col p-5 ' + color}>
+      <a className="flex-1" href={'#'+route} aria-label={'Open '+title}>
+        <div className="flex items-center justify-between">
+          <svg width="40" height="40" viewBox="0 0 36 36" fill="none" stroke="currentColor"
+            strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+          <span className="circle bg-white text-2xl" aria-hidden="true">→</span>
+        </div>
+        <h3 className="mt-4 text-2xl font-bold tracking-tight">{title}</h3>
+        <p className="mt-1 text-[15px] leading-snug">{description}</p>
+      </a>
+      <div className="mt-4 border-t border-black/25 pt-3 text-sm font-bold">
+        {Exercise ? <button className="underline underline-offset-4" aria-label={title+' warm-up'}
+          onClick={() => { setOpen(true); dialog.current.showModal() }} aria-haspopup="dialog">Try warm-up</button>
+          : <span>3-slide assignment</span>}
+      </div>
+    </article>
+    {Exercise && <dialog ref={dialog} aria-label={title} onClose={() => setOpen(false)}>
       <div className="flex items-center justify-between gap-2">
         <h2>{title}</h2>
         <form method="dialog"><button className="circle" aria-label="Close">×</button></form>
       </div>
       {open && <Exercise />}
-    </dialog>
+    </dialog>}
   </>
 }
 
-export default function Home() {
+export default function Home({ history = [] }) {
   return <>
-    <section className="panel flex items-center justify-between bg-[#ffda62] px-7 py-8 md:px-12 md:py-4">
+    <section className="panel flex items-center justify-between bg-[#ffda62] px-6 py-6 md:px-10">
       <div>
         <div className="text-xs font-bold uppercase tracking-[.15em]">Odisha competitive exams</div>
         <h1 className="mt-3 text-[clamp(2.5rem,5.1vw,4.25rem)] leading-[1.08] font-black tracking-[-.055em]">Skill test practice</h1>
-        <p className="max-w-lg sm:text-lg">Build your computer skills for OSSC, OSSSC, OPSC and Odisha High Court exams.</p>
+        <p className="mt-2 max-w-lg sm:text-lg">Build your computer skills for OSSC, OSSSC, OPSC and Odisha High Court exams.</p>
         <ExamPicker />
       </div>
       <img src={desk} alt="" className="hidden w-[40%] md:block" />
     </section>
-    <div className="mt-11 mb-5 flex flex-wrap gap-4 items-center justify-between">
-      <h2>Choose a skill</h2>
-      <div className="flex flex-wrap gap-3">
-        <a href="#presentation" className="rounded-lg bg-orange-800 px-4 py-3 font-bold text-white hover:underline">Open PowerPoint →</a>
-        <a href="#word" className="rounded-lg bg-blue-800 px-4 py-3 font-bold text-white hover:underline">Open Word →</a>
-        <a href="#spreadsheet" className="rounded-lg bg-emerald-900 px-4 py-3 font-bold text-white hover:underline">Open spreadsheet →</a>
-      </div>
-    </div>
-    <div className="grid gap-6 md:grid-cols-3">
+    <h2 className="mt-10 mb-5">Choose a skill</h2>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {skills.map(skill => <SkillCard key={skill.title} {...skill} />)}
     </div>
+    <Recent history={history} />
   </>
 }
