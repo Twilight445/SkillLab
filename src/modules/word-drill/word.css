@@ -1,0 +1,46 @@
+.word-practice {
+  display:grid; grid-template-columns:minmax(0,1fr) 330px; grid-template-rows:auto auto minmax(0,1fr);
+  height:100dvh; background:#e9edf3; color:#1b2c45; font-size:14px;
+}
+.word-practice header,.word-practice header > *, .word-tools,.word-tools > div,.word-practice button,.word-practice h2 {
+  display:flex; align-items:center; gap:8px;
+}
+.word-practice header { grid-column:1/-1; background:#204e94; color:white; padding:12px 20px; justify-content:space-between }
+.word-practice header > * { font-weight:600 }
+.word-practice header h1 { font-size:16px }
+.word-practice header a:hover,.word-practice header button:hover { text-decoration:underline }
+.word-tools { background:white; padding:9px 16px; overflow:auto; border-bottom:1px solid #c9d2df }
+.word-tools > div { gap:2px; padding-right:8px; border-right:1px solid #dde4ee }
+.word-tools button { padding:8px; border-radius:4px }
+.word-tools button:hover { background:#eff4fc }
+.word-tools button[aria-pressed=true] { background:#dceafe; color:#174b9c; box-shadow:inset 0 0 0 1px #99b8e4 }
+.word-tools span { margin-left:auto; white-space:nowrap; color:#51647c; font-size:13px }
+.word-canvas { padding:26px; overflow:auto }
+.word-page { width:min(100%,760px); min-height:950px; margin:auto; padding:clamp(30px,5vw,76px) clamp(25px,6vw,88px);
+  background:white; border:1px solid #d5dbe2; box-shadow:0 2px 7px #21345718;
+  color:#151a21; font:16px/1.5 Arial,sans-serif; overflow-wrap:anywhere }
+.word-page:focus { outline:1px solid #a9c2ea; outline-offset:0 }
+.word-page p { margin:0 0 12px; line-height:inherit }
+.word-page ul,.word-page ol { list-style:disc; padding-left:32px; margin-bottom:12px }
+.word-page ol { list-style:decimal }
+.word-practice aside { grid-column:2; grid-row:2/4; background:white; padding:24px; border-left:1px solid #ccd5e1; overflow:auto }
+.word-label { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#265aa4 }
+.word-practice select { width:100%; margin-top:9px; padding:9px; font-size:17px; font-weight:600; border:1px solid #c3cfdf; border-radius:6px }
+.word-practice aside p,.word-practice small { color:#50617a; line-height:1.5; margin-top:12px; display:block }
+.word-practice h2 { justify-content:space-between; font-size:16px; margin-top:22px }
+.word-practice h2 span { color:#2455a0; font-size:14px }
+.word-practice progress { width:100%; height:6px; accent-color:#2457ab; margin:10px 0; display:block }
+.word-practice label { display:flex; gap:11px; padding:12px 0; border-bottom:1px solid #e6ebf2; cursor:pointer }
+.word-practice input { flex:none; width:17px; height:17px; margin-top:2px; accent-color:#2259aa }
+.word-submit { justify-content:center; background:#2157aa; border-radius:6px; font-weight:600; color:white; width:100%; padding:12px; margin-top:20px }
+.word-submit:hover { background:#174484 }
+@media(max-width:850px) {
+  .word-practice { display:flex; flex-direction:column; height:auto; min-height:100dvh }
+  .word-practice header { padding:12px 8px; font-size:13px }
+  .word-practice header h1 { font-size:14px }
+  .word-tools { position:sticky; top:0; z-index:1; padding:6px }
+  .word-tools button { padding:6px }
+  .word-canvas { padding:12px }
+  .word-page { min-height:460px }
+  .word-practice aside { border-left:0; padding:18px }
+}

@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import desk from './desk.svg'
 import Typing from '../../modules/typing/Warmup'
 import Spreadsheet from '../../modules/spreadsheet/Warmup'
-import WordDrill from '../../modules/word-drill/WordDrillView'
+import WordDrill from '../../modules/word-drill/Warmup'
 
 const skills = [
   {
@@ -60,7 +60,10 @@ export default function Home() {
     </section>
     <div className="mt-11 mb-5 flex flex-wrap gap-4 items-center justify-between">
       <h2>Choose a skill</h2>
-      <a href="#spreadsheet" className="rounded-lg bg-emerald-900 px-4 py-3 font-bold text-white hover:underline">Open spreadsheet →</a>
+      <div className="flex flex-wrap gap-3">
+        <a href="#word" className="rounded-lg bg-blue-800 px-4 py-3 font-bold text-white hover:underline">Open Word →</a>
+        <a href="#spreadsheet" className="rounded-lg bg-emerald-900 px-4 py-3 font-bold text-white hover:underline">Open spreadsheet →</a>
+      </div>
     </div>
     <div className="grid gap-6 md:grid-cols-3">
       {skills.map(skill => <SkillCard key={skill.title} {...skill} />)}

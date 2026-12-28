@@ -64,6 +64,9 @@
   <SpreadsheetView taskSpec={taskSpec} onComplete={(result) => {}} />
 
 ## 5. src/modules/word-drill/
+- #word opens WordDrillView. Warmup.jsx still uses WORD_TASKS. WORD_DRILLS in the same data file adds paragraphs and checklist (string arrays) to each task.
+- Optional taskSpec provides a single drill. Otherwise initialId selects a built-in drill. onDirty(boolean) signals pending document or checklist changes.
+- audit(task, marked) accepts checked indices and awards one mark per distinct checked item. onComplete receives { type: 'word', taskId, heading, checks: [{label, done}], score, maxScore, completedAt } with an ISO timestamp. The score is self-assessed. Only the result persists. Retry starts the same drill from scratch.
 - Component (WordDrillView.jsx):
   <WordDrillView taskSpec={taskSpec} onComplete={(result) => {}} />
 

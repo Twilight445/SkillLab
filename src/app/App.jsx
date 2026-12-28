@@ -8,6 +8,7 @@ import Help from './help/Help'
 import Scorecard from '../modules/scorecard/ScorecardView'
 import logo from './logo.svg'
 
+const Word = lazy(() => import('../modules/word-drill/WordDrillView'))
 const Workbook = lazy(() => import('../modules/spreadsheet/SpreadsheetView'))
 
 export default function App() {
@@ -15,6 +16,8 @@ export default function App() {
   const setRoute = useExamStore(state => state.setRoute)
   const active = useRef(false)
   const dirty = useRef(false)
+  const wordDirty = useRef(false)
+  const retryWord = useRef(null)
   const selected = useExamStore(state => state.selectedExamId)
   const result = useExamStore(state => state.lastResult)
   const preset = findPreset(selected) ?? GENERAL_PRESET
@@ -24,6 +27,13 @@ export default function App() {
   useEffect(() => {
     function navigate() {
       const target = location.hash.slice(1)
+      if (wordDirty.current && target !== 'word') {
+        if (!window.confirm('Leave Word and discard this document and checklist?')) {
+          history.replaceState(null, '', '#word')
+          return
+        }
+        wordDirty.current = false
+      }
       if (dirty.current && target !== 'spreadsheet') {
         if (!window.confirm('Leave practice and discard your workbook?')) {
           history.replaceState(null, '', '#spreadsheet')
@@ -38,29 +48,39 @@ export default function App() {
         }
         active.current = false
       }
-      setRoute(['scorecard', 'typing', 'spreadsheet'].includes(target) ? target : 'home')
+      setRoute(['scorecard', 'typing', 'spreadsheet', 'word'].includes(target) ? target : 'home')
       window.scrollTo(0, 0)
     }
     if (location.hash) navigate()
-    else if (useExamStore.getState().activeRoute === 'typing') history.replaceState(null, '', '#typing')
+    else if (['typing','word'].includes(useExamStore.getState().activeRoute)) history.replaceState(null, '', '#' + useExamStore.getState().activeRoute)
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [setRoute])
   useEffect(() => {
-    document.title = (route === 'spreadsheet' ? 'Workbook' : report ? 'Scorecard' : typing ? 'Timed typing' : 'Practice') + ' • Odisha ExamLab'
+    document.title = (route === 'word' ? 'Word practice' : route === 'spreadsheet' ? 'Workbook' : report ? 'Scorecard' : typing ? 'Timed typing' : 'Practice') + ' • Odisha ExamLab'
   }, [route, report, typing])
 
   function finish(attempt) {
     active.current = false
+    wordDirty.current = false
     history.replaceState(null, '', '#scorecard')
     useExamStore.getState().saveResult(attempt)
     window.scrollTo(0, 0)
   }
 
   function retry() {
+    if (result.type === 'word') {
+      retryWord.current = result.taskId
+      location.hash = 'word'
+      return
+    }
     useExamStore.getState().setSelectedExam(findPreset(result.examId)?.id ?? null)
     location.hash = 'typing'
   }
+
+  if (route === 'word') return <Suspense fallback={<p role="status">Opening Word…</p>}>
+    <Word initialId={retryWord.current} onDirty={changed => { wordDirty.current = changed }} onComplete={finish} />
+  </Suspense>
 
   if (route === 'spreadsheet') return <Suspense fallback={<p role="status">Opening workbook…</p>}>
     <Workbook onDirty={changed => { dirty.current = changed }} />

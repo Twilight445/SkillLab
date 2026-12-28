@@ -1,9 +1,9 @@
 # Build Progress Tracker
 
 ## Current Phase
-- Active: Paused after Phase 4D MVP
-- Last Completed: Phase 4D — Tabbed ribbon and data tools MVP
-- Next Action: Await confirmation before Phase 4E (charts, pivots and page layout).
+- Active: Word MVP complete. Spreadsheet work paused after 4D.
+- Last Completed: Phase 5 — Word practice MVP
+- Next Action: Await user direction. Keep spreadsheet phases 4E–4J deferred.
 
 ## Phase Checklist
 - [x] Phase 0: GitHub Repository Setup (git init, .gitignore, README.md, remote origin, first push)
@@ -21,7 +21,7 @@
   - [ ] 4H: Grading, partial marks and equivalent formulas
   - [ ] 4I: 120 drills and 12 original mock papers
   - [ ] 4J: Results, review, performance and integration
-- [ ] Phase 5: src/modules/word-drill/ (WordDrillView.jsx + self-audit rubric)
+- [x] Phase 5 MVP: src/modules/word-drill/ (WordDrillView.jsx + self-audit rubric)
 - [ ] Phase 6: src/modules/scorecard/ (ScorecardView.jsx + JSON export + Canvas PNG)
 - [ ] Phase 7: src/app/ Thin App Shell & Module Integration
 - [ ] Phase 8: QA, Edge Cases & Offline/PWA Check (vite-plugin-pwa)
@@ -37,3 +37,5 @@
 - 2026-12-27: Initialized AGENTS.md, CONTRACTS.md, and PROGRESS.md (Vite + React 19 + Tailwind v4 + Zustand + Phase 0 GitHub Setup).
 
 - Phase 4D MVP: Added five collapsible ribbon tabs and selected-range data tools. Documented processRange and cell rules. Build, 121 Node tests and Chromium checks passed. Filtering is a read-only preview. In-grid filters and multi-key sorting are deferred.
+
+- Phase 5 MVP: Added #word, two editable formatting drills with checklists, manual scoring, saved results and retry. Retained the warm-up. Updated the task and result contracts. Build and 123 Node tests passed. Chromium verified editing, lists, undo/redo, discard protection, score persistence, retry and narrow layout. Documents are session-only.
